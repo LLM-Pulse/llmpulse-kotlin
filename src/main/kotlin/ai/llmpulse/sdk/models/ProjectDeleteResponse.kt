@@ -34,7 +34,7 @@ import com.squareup.moshi.JsonClass
  * @param deleted Always true
  * @param name The deleted project's name
  * @param url The deleted project's website
- * @param note What happens next; the deletion cannot be undone
+ * @param note What happens next; the project can be restored in the app for 14 days, then it is deleted for good
  * @param requestId 
  */
 
@@ -56,7 +56,7 @@ data class ProjectDeleteResponse (
     @Json(name = "url")
     val url: kotlin.String?,
 
-    /* What happens next; the deletion cannot be undone */
+    /* What happens next; the project can be restored in the app for 14 days, then it is deleted for good */
     @Json(name = "note")
     val note: kotlin.String,
 
