@@ -38,6 +38,7 @@ import com.squareup.moshi.JsonClass
  * @param trackingFrequency How often prompts run (weekly, daily, monthly, ...)
  * @param role Whether the key belongs to the account owner or a team member
  * @param apiKeyProjectIds The projects the calling API key is limited to; null for a key that sees the whole account, and for OAuth
+ * @param apiKeyExpiresAt When the calling API key stops working; null for a key that never expires, and for OAuth
  * @param subscription 
  * @param limits 
  * @param rateLimits 
@@ -66,6 +67,10 @@ data class GetAccount200Response (
     /* The projects the calling API key is limited to; null for a key that sees the whole account, and for OAuth */
     @Json(name = "api_key_project_ids")
     val apiKeyProjectIds: kotlin.collections.List<kotlin.Int>? = null,
+
+    /* When the calling API key stops working; null for a key that never expires, and for OAuth */
+    @Json(name = "api_key_expires_at")
+    val apiKeyExpiresAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "subscription")
     val subscription: GetAccount200ResponseSubscription? = null,

@@ -38,7 +38,8 @@ import com.squareup.moshi.JsonClass
  * @param projectIds The projects the key is limited to; empty for an account-wide key.
  * @param createdAt 
  * @param lastUsedAt Updated at most once a minute.
- * @param revokedAt 
+ * @param revokedAt When the key was revoked; null for a key that was never revoked, including one that only expired.
+ * @param expiresAt When the key stops working, set when it is created; null for a key that never expires. A key past this time answers ERR_REVOKED_API_KEY, as a revoked key does.
  */
 
 
@@ -72,8 +73,13 @@ data class ApiKeyInfo (
     @Json(name = "last_used_at")
     val lastUsedAt: java.time.OffsetDateTime?,
 
+    /* When the key was revoked; null for a key that was never revoked, including one that only expired. */
     @Json(name = "revoked_at")
-    val revokedAt: java.time.OffsetDateTime?
+    val revokedAt: java.time.OffsetDateTime?,
+
+    /* When the key stops working, set when it is created; null for a key that never expires. A key past this time answers ERR_REVOKED_API_KEY, as a revoked key does. */
+    @Json(name = "expires_at")
+    val expiresAt: java.time.OffsetDateTime? = null
 
 ) {
 
