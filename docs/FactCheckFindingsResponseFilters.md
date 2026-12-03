@@ -1,0 +1,12 @@
+
+# FactCheckFindingsResponseFilters
+
+## Properties
+| Name | Type | Description | Notes |
+| ------------ | ------------- | ------------- | ------------- |
+| **status** | **kotlin.String** |  |  [optional] |
+| **model** | **kotlin.String** |  |  [optional] |
+| **fixed** | **kotlin.Boolean** |  |  [optional] |
+
+
+
