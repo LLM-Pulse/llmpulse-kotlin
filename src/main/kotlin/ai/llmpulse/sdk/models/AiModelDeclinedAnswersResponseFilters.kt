@@ -32,6 +32,7 @@ import com.squareup.moshi.JsonClass
  *
  * @param model 
  * @param countryCode Comma-separated country codes
+ * @param locationId Comma-separated location ids or none
  * @param languageCode Comma-separated language codes
  * @param collectionId Comma-separated collection ids
  * @param promptType Comma-separated prompt types
@@ -47,6 +48,10 @@ data class AiModelDeclinedAnswersResponseFilters (
     /* Comma-separated country codes */
     @Json(name = "country_code")
     val countryCode: kotlin.String? = null,
+
+    /* Comma-separated location ids or none */
+    @Json(name = "location_id")
+    val locationId: kotlin.String? = null,
 
     /* Comma-separated language codes */
     @Json(name = "language_code")

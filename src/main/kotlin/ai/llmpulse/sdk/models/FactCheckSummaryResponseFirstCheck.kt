@@ -28,7 +28,7 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * Answers checked so far out of every answer queued, project-wide
+ * Answers checked so far out of every answer queued, project-wide (the fact sheet's alone with fact_sheet_id)
  *
  * @param checked 
  * @param total 

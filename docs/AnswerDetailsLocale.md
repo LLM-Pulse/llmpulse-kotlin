@@ -6,6 +6,7 @@
 | ------------ | ------------- | ------------- | ------------- |
 | **countryCode** | **kotlin.String** |  |  [optional] |
 | **languageCode** | **kotlin.String** |  |  [optional] |
+| **location** | [**TrackingLocation**](TrackingLocation.md) |  |  [optional] |
 
 
 

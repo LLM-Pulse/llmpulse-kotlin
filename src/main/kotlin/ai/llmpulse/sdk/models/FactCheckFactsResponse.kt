@@ -25,6 +25,7 @@ package ai.llmpulse.sdk.models
 
 import ai.llmpulse.sdk.models.FactCheckFact
 import ai.llmpulse.sdk.models.FactCheckFactsResponseFilters
+import ai.llmpulse.sdk.models.FactCheckSheetRef
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -36,9 +37,10 @@ import com.squareup.moshi.JsonClass
  * @param enabled Fact Check is on for the project. When false data is empty.
  * @param total 
  * @param `data` 
+ * @param factSheet 
  * @param filters 
  * @param maxFacts The most facts that can be active at once
- * @param factsStatus idle, building, ready or failed, as in GET /fact_check/summary; null while Fact Check is off
+ * @param factsStatus idle, building, ready or failed, as in GET /fact_check/summary; null while Fact Check is off and for a fact sheet
  * @param factsRefreshedAt 
  * @param requestId 
  */
@@ -59,6 +61,9 @@ data class FactCheckFactsResponse (
     @Json(name = "data")
     val `data`: kotlin.collections.List<FactCheckFact>,
 
+    @Json(name = "fact_sheet")
+    val factSheet: FactCheckSheetRef? = null,
+
     @Json(name = "filters")
     val filters: FactCheckFactsResponseFilters? = null,
 
@@ -66,7 +71,7 @@ data class FactCheckFactsResponse (
     @Json(name = "max_facts")
     val maxFacts: kotlin.Int? = null,
 
-    /* idle, building, ready or failed, as in GET /fact_check/summary; null while Fact Check is off */
+    /* idle, building, ready or failed, as in GET /fact_check/summary; null while Fact Check is off and for a fact sheet */
     @Json(name = "facts_status")
     val factsStatus: kotlin.String? = null,
 

@@ -494,6 +494,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param model Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -512,8 +513,8 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getCitedUrlDetail(urlSha256: kotlin.String, projectId: kotlin.Int, model: ModelGetCitedUrlDetail? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, prompt: kotlin.Int? = null, brandKind: BrandKindGetCitedUrlDetail? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, sourceType: SourceTypeGetCitedUrlDetail? = null, sentiment: SentimentGetCitedUrlDetail? = null, contentGap: ContentGapGetCitedUrlDetail? = null, includeSeries: kotlin.Boolean? = false) : CitedUrlDetailsResponse {
-        val localVarResponse = getCitedUrlDetailWithHttpInfo(urlSha256 = urlSha256, projectId = projectId, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to, sourceType = sourceType, sentiment = sentiment, contentGap = contentGap, includeSeries = includeSeries)
+    fun getCitedUrlDetail(urlSha256: kotlin.String, projectId: kotlin.Int, model: ModelGetCitedUrlDetail? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, prompt: kotlin.Int? = null, brandKind: BrandKindGetCitedUrlDetail? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, sourceType: SourceTypeGetCitedUrlDetail? = null, sentiment: SentimentGetCitedUrlDetail? = null, contentGap: ContentGapGetCitedUrlDetail? = null, includeSeries: kotlin.Boolean? = false) : CitedUrlDetailsResponse {
+        val localVarResponse = getCitedUrlDetailWithHttpInfo(urlSha256 = urlSha256, projectId = projectId, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to, sourceType = sourceType, sentiment = sentiment, contentGap = contentGap, includeSeries = includeSeries)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CitedUrlDetailsResponse
@@ -539,6 +540,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param model Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -554,8 +556,8 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getCitedUrlDetailWithHttpInfo(urlSha256: kotlin.String, projectId: kotlin.Int, model: ModelGetCitedUrlDetail?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindGetCitedUrlDetail?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, sourceType: SourceTypeGetCitedUrlDetail?, sentiment: SentimentGetCitedUrlDetail?, contentGap: ContentGapGetCitedUrlDetail?, includeSeries: kotlin.Boolean?) : ApiResponse<CitedUrlDetailsResponse?> {
-        val localVariableConfig = getCitedUrlDetailRequestConfig(urlSha256 = urlSha256, projectId = projectId, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to, sourceType = sourceType, sentiment = sentiment, contentGap = contentGap, includeSeries = includeSeries)
+    fun getCitedUrlDetailWithHttpInfo(urlSha256: kotlin.String, projectId: kotlin.Int, model: ModelGetCitedUrlDetail?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindGetCitedUrlDetail?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, sourceType: SourceTypeGetCitedUrlDetail?, sentiment: SentimentGetCitedUrlDetail?, contentGap: ContentGapGetCitedUrlDetail?, includeSeries: kotlin.Boolean?) : ApiResponse<CitedUrlDetailsResponse?> {
+        val localVariableConfig = getCitedUrlDetailRequestConfig(urlSha256 = urlSha256, projectId = projectId, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to, sourceType = sourceType, sentiment = sentiment, contentGap = contentGap, includeSeries = includeSeries)
 
         return request<Unit, CitedUrlDetailsResponse>(
             localVariableConfig
@@ -570,6 +572,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param model Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -581,7 +584,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param includeSeries Adds citation_series. Without it the response is unchanged. (optional, default to false)
      * @return RequestConfig
      */
-    fun getCitedUrlDetailRequestConfig(urlSha256: kotlin.String, projectId: kotlin.Int, model: ModelGetCitedUrlDetail?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindGetCitedUrlDetail?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, sourceType: SourceTypeGetCitedUrlDetail?, sentiment: SentimentGetCitedUrlDetail?, contentGap: ContentGapGetCitedUrlDetail?, includeSeries: kotlin.Boolean?) : RequestConfig<Unit> {
+    fun getCitedUrlDetailRequestConfig(urlSha256: kotlin.String, projectId: kotlin.Int, model: ModelGetCitedUrlDetail?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindGetCitedUrlDetail?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, sourceType: SourceTypeGetCitedUrlDetail?, sentiment: SentimentGetCitedUrlDetail?, contentGap: ContentGapGetCitedUrlDetail?, includeSeries: kotlin.Boolean?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -594,6 +597,9 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))
@@ -696,6 +702,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param model Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -710,8 +717,8 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getMentionsByCitingDomain(projectId: kotlin.Int, domains: kotlin.collections.List<kotlin.String>, model: ModelGetMentionsByCitingDomain? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, prompt: kotlin.Int? = null, brandKind: BrandKindGetMentionsByCitingDomain? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null) : CitingDomainMentionShareResponse {
-        val localVarResponse = getMentionsByCitingDomainWithHttpInfo(projectId = projectId, domains = domains, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to)
+    fun getMentionsByCitingDomain(projectId: kotlin.Int, domains: kotlin.collections.List<kotlin.String>, model: ModelGetMentionsByCitingDomain? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, prompt: kotlin.Int? = null, brandKind: BrandKindGetMentionsByCitingDomain? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null) : CitingDomainMentionShareResponse {
+        val localVarResponse = getMentionsByCitingDomainWithHttpInfo(projectId = projectId, domains = domains, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CitingDomainMentionShareResponse
@@ -737,6 +744,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param model Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -748,8 +756,8 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getMentionsByCitingDomainWithHttpInfo(projectId: kotlin.Int, domains: kotlin.collections.List<kotlin.String>, model: ModelGetMentionsByCitingDomain?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindGetMentionsByCitingDomain?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?) : ApiResponse<CitingDomainMentionShareResponse?> {
-        val localVariableConfig = getMentionsByCitingDomainRequestConfig(projectId = projectId, domains = domains, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to)
+    fun getMentionsByCitingDomainWithHttpInfo(projectId: kotlin.Int, domains: kotlin.collections.List<kotlin.String>, model: ModelGetMentionsByCitingDomain?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindGetMentionsByCitingDomain?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?) : ApiResponse<CitingDomainMentionShareResponse?> {
+        val localVariableConfig = getMentionsByCitingDomainRequestConfig(projectId = projectId, domains = domains, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to)
 
         return request<Unit, CitingDomainMentionShareResponse>(
             localVariableConfig
@@ -764,6 +772,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param model Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -771,7 +780,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param to End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. (optional)
      * @return RequestConfig
      */
-    fun getMentionsByCitingDomainRequestConfig(projectId: kotlin.Int, domains: kotlin.collections.List<kotlin.String>, model: ModelGetMentionsByCitingDomain?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindGetMentionsByCitingDomain?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?) : RequestConfig<Unit> {
+    fun getMentionsByCitingDomainRequestConfig(projectId: kotlin.Int, domains: kotlin.collections.List<kotlin.String>, model: ModelGetMentionsByCitingDomain?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindGetMentionsByCitingDomain?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -785,6 +794,9 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))
@@ -939,6 +951,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param model Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -954,8 +967,8 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getUrlList(id: kotlin.Int, projectId: kotlin.Int, status: StatusGetUrlList? = null, order: OrderGetUrlList? = OrderGetUrlList.citations, direction: DirectionGetUrlList? = DirectionGetUrlList.desc, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, model: ModelGetUrlList? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, prompt: kotlin.Int? = null, brandKind: BrandKindGetUrlList? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, range: kotlin.Int? = null) : UrlListDetailResponse {
-        val localVarResponse = getUrlListWithHttpInfo(id = id, projectId = projectId, status = status, order = order, direction = direction, page = page, perPage = perPage, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to, range = range)
+    fun getUrlList(id: kotlin.Int, projectId: kotlin.Int, status: StatusGetUrlList? = null, order: OrderGetUrlList? = OrderGetUrlList.citations, direction: DirectionGetUrlList? = DirectionGetUrlList.desc, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, model: ModelGetUrlList? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, prompt: kotlin.Int? = null, brandKind: BrandKindGetUrlList? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, range: kotlin.Int? = null) : UrlListDetailResponse {
+        val localVarResponse = getUrlListWithHttpInfo(id = id, projectId = projectId, status = status, order = order, direction = direction, page = page, perPage = perPage, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to, range = range)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UrlListDetailResponse
@@ -986,6 +999,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param model Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -998,8 +1012,8 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getUrlListWithHttpInfo(id: kotlin.Int, projectId: kotlin.Int, status: StatusGetUrlList?, order: OrderGetUrlList?, direction: DirectionGetUrlList?, page: kotlin.Int?, perPage: kotlin.Int?, model: ModelGetUrlList?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindGetUrlList?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, range: kotlin.Int?) : ApiResponse<UrlListDetailResponse?> {
-        val localVariableConfig = getUrlListRequestConfig(id = id, projectId = projectId, status = status, order = order, direction = direction, page = page, perPage = perPage, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to, range = range)
+    fun getUrlListWithHttpInfo(id: kotlin.Int, projectId: kotlin.Int, status: StatusGetUrlList?, order: OrderGetUrlList?, direction: DirectionGetUrlList?, page: kotlin.Int?, perPage: kotlin.Int?, model: ModelGetUrlList?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindGetUrlList?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, range: kotlin.Int?) : ApiResponse<UrlListDetailResponse?> {
+        val localVariableConfig = getUrlListRequestConfig(id = id, projectId = projectId, status = status, order = order, direction = direction, page = page, perPage = perPage, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to, range = range)
 
         return request<Unit, UrlListDetailResponse>(
             localVariableConfig
@@ -1019,6 +1033,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param model Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -1027,7 +1042,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param range Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
      * @return RequestConfig
      */
-    fun getUrlListRequestConfig(id: kotlin.Int, projectId: kotlin.Int, status: StatusGetUrlList?, order: OrderGetUrlList?, direction: DirectionGetUrlList?, page: kotlin.Int?, perPage: kotlin.Int?, model: ModelGetUrlList?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindGetUrlList?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, range: kotlin.Int?) : RequestConfig<Unit> {
+    fun getUrlListRequestConfig(id: kotlin.Int, projectId: kotlin.Int, status: StatusGetUrlList?, order: OrderGetUrlList?, direction: DirectionGetUrlList?, page: kotlin.Int?, perPage: kotlin.Int?, model: ModelGetUrlList?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindGetUrlList?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, range: kotlin.Int?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1055,6 +1070,9 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))
@@ -1264,6 +1282,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param model Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -1284,8 +1303,8 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCitationGroups(projectId: kotlin.Int, view: ViewListCitationGroups? = ViewListCitationGroups.url, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, order: OrderListCitationGroups? = null, direction: DirectionListCitationGroups? = null, model: ModelListCitationGroups? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, prompt: kotlin.Int? = null, brandKind: BrandKindListCitationGroups? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, key: kotlin.String? = null, includeSeries: kotlin.Boolean? = false, query: kotlin.String? = null, sourceType: SourceTypeListCitationGroups? = null, sentiment: SentimentListCitationGroups? = null, contentGap: ContentGapListCitationGroups? = null) : CitationGroupsResponse {
-        val localVarResponse = listCitationGroupsWithHttpInfo(projectId = projectId, view = view, page = page, perPage = perPage, order = order, direction = direction, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to, key = key, includeSeries = includeSeries, query = query, sourceType = sourceType, sentiment = sentiment, contentGap = contentGap)
+    fun listCitationGroups(projectId: kotlin.Int, view: ViewListCitationGroups? = ViewListCitationGroups.url, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, order: OrderListCitationGroups? = null, direction: DirectionListCitationGroups? = null, model: ModelListCitationGroups? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, prompt: kotlin.Int? = null, brandKind: BrandKindListCitationGroups? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, key: kotlin.String? = null, includeSeries: kotlin.Boolean? = false, query: kotlin.String? = null, sourceType: SourceTypeListCitationGroups? = null, sentiment: SentimentListCitationGroups? = null, contentGap: ContentGapListCitationGroups? = null) : CitationGroupsResponse {
+        val localVarResponse = listCitationGroupsWithHttpInfo(projectId = projectId, view = view, page = page, perPage = perPage, order = order, direction = direction, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to, key = key, includeSeries = includeSeries, query = query, sourceType = sourceType, sentiment = sentiment, contentGap = contentGap)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CitationGroupsResponse
@@ -1315,6 +1334,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param model Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -1332,8 +1352,8 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCitationGroupsWithHttpInfo(projectId: kotlin.Int, view: ViewListCitationGroups?, page: kotlin.Int?, perPage: kotlin.Int?, order: OrderListCitationGroups?, direction: DirectionListCitationGroups?, model: ModelListCitationGroups?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindListCitationGroups?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, key: kotlin.String?, includeSeries: kotlin.Boolean?, query: kotlin.String?, sourceType: SourceTypeListCitationGroups?, sentiment: SentimentListCitationGroups?, contentGap: ContentGapListCitationGroups?) : ApiResponse<CitationGroupsResponse?> {
-        val localVariableConfig = listCitationGroupsRequestConfig(projectId = projectId, view = view, page = page, perPage = perPage, order = order, direction = direction, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to, key = key, includeSeries = includeSeries, query = query, sourceType = sourceType, sentiment = sentiment, contentGap = contentGap)
+    fun listCitationGroupsWithHttpInfo(projectId: kotlin.Int, view: ViewListCitationGroups?, page: kotlin.Int?, perPage: kotlin.Int?, order: OrderListCitationGroups?, direction: DirectionListCitationGroups?, model: ModelListCitationGroups?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindListCitationGroups?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, key: kotlin.String?, includeSeries: kotlin.Boolean?, query: kotlin.String?, sourceType: SourceTypeListCitationGroups?, sentiment: SentimentListCitationGroups?, contentGap: ContentGapListCitationGroups?) : ApiResponse<CitationGroupsResponse?> {
+        val localVariableConfig = listCitationGroupsRequestConfig(projectId = projectId, view = view, page = page, perPage = perPage, order = order, direction = direction, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to, key = key, includeSeries = includeSeries, query = query, sourceType = sourceType, sentiment = sentiment, contentGap = contentGap)
 
         return request<Unit, CitationGroupsResponse>(
             localVariableConfig
@@ -1352,6 +1372,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param model Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -1365,7 +1386,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param contentGap mentioned: the cited page mentions your brand. gap: it mentions a competitor but not your brand. Only pages with usable content whose mention analysis has completed for this project match. (optional)
      * @return RequestConfig
      */
-    fun listCitationGroupsRequestConfig(projectId: kotlin.Int, view: ViewListCitationGroups?, page: kotlin.Int?, perPage: kotlin.Int?, order: OrderListCitationGroups?, direction: DirectionListCitationGroups?, model: ModelListCitationGroups?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindListCitationGroups?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, key: kotlin.String?, includeSeries: kotlin.Boolean?, query: kotlin.String?, sourceType: SourceTypeListCitationGroups?, sentiment: SentimentListCitationGroups?, contentGap: ContentGapListCitationGroups?) : RequestConfig<Unit> {
+    fun listCitationGroupsRequestConfig(projectId: kotlin.Int, view: ViewListCitationGroups?, page: kotlin.Int?, perPage: kotlin.Int?, order: OrderListCitationGroups?, direction: DirectionListCitationGroups?, model: ModelListCitationGroups?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindListCitationGroups?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, key: kotlin.String?, includeSeries: kotlin.Boolean?, query: kotlin.String?, sourceType: SourceTypeListCitationGroups?, sentiment: SentimentListCitationGroups?, contentGap: ContentGapListCitationGroups?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1393,6 +1414,9 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))
@@ -1463,6 +1487,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * 
      * @param urlSha256 64-character hex SHA-256 of the cited URL
      * @param projectId Project ID
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param page  (optional, default to 1)
      * @param perPage  (optional, default to 20)
      * @param sentiment Keeps the occurrences in answers with a negative brand sentiment. Needs the Growth plan or above: below it the filter answers 403 ERR_PLAN_REQUIRED. (optional)
@@ -1475,8 +1500,8 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCitedUrlOccurrences(urlSha256: kotlin.String, projectId: kotlin.Int, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, sentiment: SentimentListCitedUrlOccurrences? = null) : CitedUrlOccurrencesResponse {
-        val localVarResponse = listCitedUrlOccurrencesWithHttpInfo(urlSha256 = urlSha256, projectId = projectId, page = page, perPage = perPage, sentiment = sentiment)
+    fun listCitedUrlOccurrences(urlSha256: kotlin.String, projectId: kotlin.Int, locationId: kotlin.String? = null, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, sentiment: SentimentListCitedUrlOccurrences? = null) : CitedUrlOccurrencesResponse {
+        val localVarResponse = listCitedUrlOccurrencesWithHttpInfo(urlSha256 = urlSha256, projectId = projectId, locationId = locationId, page = page, perPage = perPage, sentiment = sentiment)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CitedUrlOccurrencesResponse
@@ -1499,6 +1524,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * 
      * @param urlSha256 64-character hex SHA-256 of the cited URL
      * @param projectId Project ID
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param page  (optional, default to 1)
      * @param perPage  (optional, default to 20)
      * @param sentiment Keeps the occurrences in answers with a negative brand sentiment. Needs the Growth plan or above: below it the filter answers 403 ERR_PLAN_REQUIRED. (optional)
@@ -1508,8 +1534,8 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCitedUrlOccurrencesWithHttpInfo(urlSha256: kotlin.String, projectId: kotlin.Int, page: kotlin.Int?, perPage: kotlin.Int?, sentiment: SentimentListCitedUrlOccurrences?) : ApiResponse<CitedUrlOccurrencesResponse?> {
-        val localVariableConfig = listCitedUrlOccurrencesRequestConfig(urlSha256 = urlSha256, projectId = projectId, page = page, perPage = perPage, sentiment = sentiment)
+    fun listCitedUrlOccurrencesWithHttpInfo(urlSha256: kotlin.String, projectId: kotlin.Int, locationId: kotlin.String?, page: kotlin.Int?, perPage: kotlin.Int?, sentiment: SentimentListCitedUrlOccurrences?) : ApiResponse<CitedUrlOccurrencesResponse?> {
+        val localVariableConfig = listCitedUrlOccurrencesRequestConfig(urlSha256 = urlSha256, projectId = projectId, locationId = locationId, page = page, perPage = perPage, sentiment = sentiment)
 
         return request<Unit, CitedUrlOccurrencesResponse>(
             localVariableConfig
@@ -1521,16 +1547,20 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      *
      * @param urlSha256 64-character hex SHA-256 of the cited URL
      * @param projectId Project ID
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param page  (optional, default to 1)
      * @param perPage  (optional, default to 20)
      * @param sentiment Keeps the occurrences in answers with a negative brand sentiment. Needs the Growth plan or above: below it the filter answers 403 ERR_PLAN_REQUIRED. (optional)
      * @return RequestConfig
      */
-    fun listCitedUrlOccurrencesRequestConfig(urlSha256: kotlin.String, projectId: kotlin.Int, page: kotlin.Int?, perPage: kotlin.Int?, sentiment: SentimentListCitedUrlOccurrences?) : RequestConfig<Unit> {
+    fun listCitedUrlOccurrencesRequestConfig(urlSha256: kotlin.String, projectId: kotlin.Int, locationId: kotlin.String?, page: kotlin.Int?, perPage: kotlin.Int?, sentiment: SentimentListCitedUrlOccurrences?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
                 put("project_id", listOf(projectId.toString()))
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
+                }
                 if (page != null) {
                     put("page", listOf(page.toString()))
                 }
@@ -1673,6 +1703,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param from Start of the window. Sent alone, the window runs from it to the end of today. A from later than to, or a window longer than 1,500 days, returns 422 ERR_INVALID_PARAM. (optional)
@@ -1693,8 +1724,8 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listSources(projectId: kotlin.Int, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, model: ModelListSources? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, prompt: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, sourceType: SourceTypeListSources? = null, mentionFilter: MentionFilterListSources? = null, competitors: kotlin.String? = null, output: OutputListSources? = null, promptType: kotlin.String? = null, brandKind: BrandKindListSources? = null, range: kotlin.Int? = null) : SourcesResponse {
-        val localVarResponse = listSourcesWithHttpInfo(projectId = projectId, page = page, perPage = perPage, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, prompt = prompt, from = from, to = to, sourceType = sourceType, mentionFilter = mentionFilter, competitors = competitors, output = output, promptType = promptType, brandKind = brandKind, range = range)
+    fun listSources(projectId: kotlin.Int, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, model: ModelListSources? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, prompt: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, sourceType: SourceTypeListSources? = null, mentionFilter: MentionFilterListSources? = null, competitors: kotlin.String? = null, output: OutputListSources? = null, promptType: kotlin.String? = null, brandKind: BrandKindListSources? = null, range: kotlin.Int? = null) : SourcesResponse {
+        val localVarResponse = listSourcesWithHttpInfo(projectId = projectId, page = page, perPage = perPage, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, prompt = prompt, from = from, to = to, sourceType = sourceType, mentionFilter = mentionFilter, competitors = competitors, output = output, promptType = promptType, brandKind = brandKind, range = range)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as SourcesResponse
@@ -1721,6 +1752,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param from Start of the window. Sent alone, the window runs from it to the end of today. A from later than to, or a window longer than 1,500 days, returns 422 ERR_INVALID_PARAM. (optional)
@@ -1738,8 +1770,8 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listSourcesWithHttpInfo(projectId: kotlin.Int, page: kotlin.Int?, perPage: kotlin.Int?, model: ModelListSources?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, sourceType: SourceTypeListSources?, mentionFilter: MentionFilterListSources?, competitors: kotlin.String?, output: OutputListSources?, promptType: kotlin.String?, brandKind: BrandKindListSources?, range: kotlin.Int?) : ApiResponse<SourcesResponse?> {
-        val localVariableConfig = listSourcesRequestConfig(projectId = projectId, page = page, perPage = perPage, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, prompt = prompt, from = from, to = to, sourceType = sourceType, mentionFilter = mentionFilter, competitors = competitors, output = output, promptType = promptType, brandKind = brandKind, range = range)
+    fun listSourcesWithHttpInfo(projectId: kotlin.Int, page: kotlin.Int?, perPage: kotlin.Int?, model: ModelListSources?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, sourceType: SourceTypeListSources?, mentionFilter: MentionFilterListSources?, competitors: kotlin.String?, output: OutputListSources?, promptType: kotlin.String?, brandKind: BrandKindListSources?, range: kotlin.Int?) : ApiResponse<SourcesResponse?> {
+        val localVariableConfig = listSourcesRequestConfig(projectId = projectId, page = page, perPage = perPage, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, prompt = prompt, from = from, to = to, sourceType = sourceType, mentionFilter = mentionFilter, competitors = competitors, output = output, promptType = promptType, brandKind = brandKind, range = range)
 
         return request<Unit, SourcesResponse>(
             localVariableConfig
@@ -1755,6 +1787,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param from Start of the window. Sent alone, the window runs from it to the end of today. A from later than to, or a window longer than 1,500 days, returns 422 ERR_INVALID_PARAM. (optional)
@@ -1768,7 +1801,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param range Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
      * @return RequestConfig
      */
-    fun listSourcesRequestConfig(projectId: kotlin.Int, page: kotlin.Int?, perPage: kotlin.Int?, model: ModelListSources?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, sourceType: SourceTypeListSources?, mentionFilter: MentionFilterListSources?, competitors: kotlin.String?, output: OutputListSources?, promptType: kotlin.String?, brandKind: BrandKindListSources?, range: kotlin.Int?) : RequestConfig<Unit> {
+    fun listSourcesRequestConfig(projectId: kotlin.Int, page: kotlin.Int?, perPage: kotlin.Int?, model: ModelListSources?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, sourceType: SourceTypeListSources?, mentionFilter: MentionFilterListSources?, competitors: kotlin.String?, output: OutputListSources?, promptType: kotlin.String?, brandKind: BrandKindListSources?, range: kotlin.Int?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1787,6 +1820,9 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))
@@ -1894,6 +1930,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param model Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -1909,8 +1946,8 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listUrlLists(projectId: kotlin.Int, model: ModelListUrlLists? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, prompt: kotlin.Int? = null, brandKind: BrandKindListUrlLists? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, range: kotlin.Int? = null) : UrlListsResponse {
-        val localVarResponse = listUrlListsWithHttpInfo(projectId = projectId, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to, range = range)
+    fun listUrlLists(projectId: kotlin.Int, model: ModelListUrlLists? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, prompt: kotlin.Int? = null, brandKind: BrandKindListUrlLists? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, range: kotlin.Int? = null) : UrlListsResponse {
+        val localVarResponse = listUrlListsWithHttpInfo(projectId = projectId, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to, range = range)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UrlListsResponse
@@ -1935,6 +1972,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param model Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -1947,8 +1985,8 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listUrlListsWithHttpInfo(projectId: kotlin.Int, model: ModelListUrlLists?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindListUrlLists?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, range: kotlin.Int?) : ApiResponse<UrlListsResponse?> {
-        val localVariableConfig = listUrlListsRequestConfig(projectId = projectId, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to, range = range)
+    fun listUrlListsWithHttpInfo(projectId: kotlin.Int, model: ModelListUrlLists?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindListUrlLists?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, range: kotlin.Int?) : ApiResponse<UrlListsResponse?> {
+        val localVariableConfig = listUrlListsRequestConfig(projectId = projectId, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, prompt = prompt, brandKind = brandKind, from = from, to = to, range = range)
 
         return request<Unit, UrlListsResponse>(
             localVariableConfig
@@ -1962,6 +2000,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param model Filter by one AI model. Only chatgpt, ai_overview, ai_mode, perplexity, gemini, naver_ai, baidu_ai, naver_ai_tab, qwen, doubao, bing_ai_mode and bing_ai_overview are accepted: any other value, including another model enabled for the API key&#39;s user, returns 422 ERR_INVALID_PARAM (invalid model). One of those twelve that the user has not enabled also returns 422 ERR_INVALID_PARAM, with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -1970,7 +2009,7 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
      * @param range Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
      * @return RequestConfig
      */
-    fun listUrlListsRequestConfig(projectId: kotlin.Int, model: ModelListUrlLists?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindListUrlLists?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, range: kotlin.Int?) : RequestConfig<Unit> {
+    fun listUrlListsRequestConfig(projectId: kotlin.Int, model: ModelListUrlLists?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, brandKind: BrandKindListUrlLists?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, range: kotlin.Int?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1983,6 +2022,9 @@ open class SourcesCitationIntelligenceApi(basePath: kotlin.String = defaultBaseP
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))

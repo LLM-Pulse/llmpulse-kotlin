@@ -7,6 +7,7 @@
 | **model** | **kotlin.String** |  |  [optional] |
 | **collectionId** | **kotlin.String** |  |  [optional] |
 | **countryCode** | **kotlin.String** |  |  [optional] |
+| **locationId** | **kotlin.String** |  |  [optional] |
 | **languageCode** | **kotlin.String** |  |  [optional] |
 | **prompt** | **kotlin.Int** |  |  [optional] |
 | **brandKind** | **kotlin.String** |  |  [optional] |

@@ -29,6 +29,7 @@ import ai.llmpulse.sdk.models.FactCheckFindingResponseAllOfFixImpact
 import ai.llmpulse.sdk.models.FactCheckFindingResponseAllOfModels
 import ai.llmpulse.sdk.models.FactCheckFindingResponseAllOfPages
 import ai.llmpulse.sdk.models.FactCheckSeriesPoint
+import ai.llmpulse.sdk.models.FactCheckSheetRef
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -50,6 +51,7 @@ import com.squareup.moshi.JsonClass
  * @param series Share of the answers checked that repeat it, per tracking period
  * @param truth What is true, from the brand's facts
  * @param fixedAt When someone marked the source of the error fixed
+ * @param factSheet 
  * @param from 
  * @param to 
  * @param explanation Why the claim is wrong
@@ -120,6 +122,9 @@ data class FactCheckFindingResponse (
     /* When someone marked the source of the error fixed */
     @Json(name = "fixed_at")
     val fixedAt: java.time.OffsetDateTime? = null,
+
+    @Json(name = "fact_sheet")
+    val factSheet: FactCheckSheetRef? = null,
 
     @Json(name = "from")
     val from: java.time.LocalDate? = null,

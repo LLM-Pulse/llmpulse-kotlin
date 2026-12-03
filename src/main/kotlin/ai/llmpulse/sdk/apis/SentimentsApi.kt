@@ -174,6 +174,7 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param analysis One sentiment level or a comma-separated list: very_positive, positive, neutral, negative, very_negative (optional)
@@ -194,8 +195,8 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getSentimentTags(projectId: kotlin.Int, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, model: ModelGetSentimentTags? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, brandKind: BrandKindGetSentimentTags? = null, analysis: kotlin.String? = null, topic: kotlin.String? = null, query: kotlin.String? = null, brand: kotlin.String? = null, sort: SortGetSentimentTags? = SortGetSentimentTags.mentions, sortDir: SortDirGetSentimentTags? = SortDirGetSentimentTags.desc, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, output: OutputGetSentimentTags? = null) : SentimentTagsResponse {
-        val localVarResponse = getSentimentTagsWithHttpInfo(projectId = projectId, range = range, from = from, to = to, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, brandKind = brandKind, analysis = analysis, topic = topic, query = query, brand = brand, sort = sort, sortDir = sortDir, page = page, perPage = perPage, output = output)
+    fun getSentimentTags(projectId: kotlin.Int, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, model: ModelGetSentimentTags? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, brandKind: BrandKindGetSentimentTags? = null, analysis: kotlin.String? = null, topic: kotlin.String? = null, query: kotlin.String? = null, brand: kotlin.String? = null, sort: SortGetSentimentTags? = SortGetSentimentTags.mentions, sortDir: SortDirGetSentimentTags? = SortDirGetSentimentTags.desc, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, output: OutputGetSentimentTags? = null) : SentimentTagsResponse {
+        val localVarResponse = getSentimentTagsWithHttpInfo(projectId = projectId, range = range, from = from, to = to, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, brandKind = brandKind, analysis = analysis, topic = topic, query = query, brand = brand, sort = sort, sortDir = sortDir, page = page, perPage = perPage, output = output)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as SentimentTagsResponse
@@ -223,6 +224,7 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param analysis One sentiment level or a comma-separated list: very_positive, positive, neutral, negative, very_negative (optional)
@@ -240,8 +242,8 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getSentimentTagsWithHttpInfo(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, model: ModelGetSentimentTags?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindGetSentimentTags?, analysis: kotlin.String?, topic: kotlin.String?, query: kotlin.String?, brand: kotlin.String?, sort: SortGetSentimentTags?, sortDir: SortDirGetSentimentTags?, page: kotlin.Int?, perPage: kotlin.Int?, output: OutputGetSentimentTags?) : ApiResponse<SentimentTagsResponse?> {
-        val localVariableConfig = getSentimentTagsRequestConfig(projectId = projectId, range = range, from = from, to = to, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, brandKind = brandKind, analysis = analysis, topic = topic, query = query, brand = brand, sort = sort, sortDir = sortDir, page = page, perPage = perPage, output = output)
+    fun getSentimentTagsWithHttpInfo(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, model: ModelGetSentimentTags?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindGetSentimentTags?, analysis: kotlin.String?, topic: kotlin.String?, query: kotlin.String?, brand: kotlin.String?, sort: SortGetSentimentTags?, sortDir: SortDirGetSentimentTags?, page: kotlin.Int?, perPage: kotlin.Int?, output: OutputGetSentimentTags?) : ApiResponse<SentimentTagsResponse?> {
+        val localVariableConfig = getSentimentTagsRequestConfig(projectId = projectId, range = range, from = from, to = to, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, brandKind = brandKind, analysis = analysis, topic = topic, query = query, brand = brand, sort = sort, sortDir = sortDir, page = page, perPage = perPage, output = output)
 
         return request<Unit, SentimentTagsResponse>(
             localVariableConfig
@@ -258,6 +260,7 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param analysis One sentiment level or a comma-separated list: very_positive, positive, neutral, negative, very_negative (optional)
@@ -271,7 +274,7 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
      * @param output Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
      * @return RequestConfig
      */
-    fun getSentimentTagsRequestConfig(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, model: ModelGetSentimentTags?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindGetSentimentTags?, analysis: kotlin.String?, topic: kotlin.String?, query: kotlin.String?, brand: kotlin.String?, sort: SortGetSentimentTags?, sortDir: SortDirGetSentimentTags?, page: kotlin.Int?, perPage: kotlin.Int?, output: OutputGetSentimentTags?) : RequestConfig<Unit> {
+    fun getSentimentTagsRequestConfig(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, model: ModelGetSentimentTags?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindGetSentimentTags?, analysis: kotlin.String?, topic: kotlin.String?, query: kotlin.String?, brand: kotlin.String?, sort: SortGetSentimentTags?, sortDir: SortDirGetSentimentTags?, page: kotlin.Int?, perPage: kotlin.Int?, output: OutputGetSentimentTags?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -293,6 +296,9 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))
@@ -458,6 +464,7 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param analysis One sentiment level or a comma-separated list: very_positive, positive, neutral, negative, very_negative (optional)
@@ -478,8 +485,8 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getSentimentTopics(projectId: kotlin.Int, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, model: ModelGetSentimentTopics? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, brandKind: BrandKindGetSentimentTopics? = null, analysis: kotlin.String? = null, topic: kotlin.String? = null, query: kotlin.String? = null, brand: kotlin.String? = null, sort: SortGetSentimentTopics? = SortGetSentimentTopics.mentions, sortDir: SortDirGetSentimentTopics? = SortDirGetSentimentTopics.desc, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, output: OutputGetSentimentTopics? = null) : SentimentTopicsResponse {
-        val localVarResponse = getSentimentTopicsWithHttpInfo(projectId = projectId, range = range, from = from, to = to, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, brandKind = brandKind, analysis = analysis, topic = topic, query = query, brand = brand, sort = sort, sortDir = sortDir, page = page, perPage = perPage, output = output)
+    fun getSentimentTopics(projectId: kotlin.Int, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, model: ModelGetSentimentTopics? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, brandKind: BrandKindGetSentimentTopics? = null, analysis: kotlin.String? = null, topic: kotlin.String? = null, query: kotlin.String? = null, brand: kotlin.String? = null, sort: SortGetSentimentTopics? = SortGetSentimentTopics.mentions, sortDir: SortDirGetSentimentTopics? = SortDirGetSentimentTopics.desc, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, output: OutputGetSentimentTopics? = null) : SentimentTopicsResponse {
+        val localVarResponse = getSentimentTopicsWithHttpInfo(projectId = projectId, range = range, from = from, to = to, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, brandKind = brandKind, analysis = analysis, topic = topic, query = query, brand = brand, sort = sort, sortDir = sortDir, page = page, perPage = perPage, output = output)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as SentimentTopicsResponse
@@ -507,6 +514,7 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param analysis One sentiment level or a comma-separated list: very_positive, positive, neutral, negative, very_negative (optional)
@@ -524,8 +532,8 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getSentimentTopicsWithHttpInfo(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, model: ModelGetSentimentTopics?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindGetSentimentTopics?, analysis: kotlin.String?, topic: kotlin.String?, query: kotlin.String?, brand: kotlin.String?, sort: SortGetSentimentTopics?, sortDir: SortDirGetSentimentTopics?, page: kotlin.Int?, perPage: kotlin.Int?, output: OutputGetSentimentTopics?) : ApiResponse<SentimentTopicsResponse?> {
-        val localVariableConfig = getSentimentTopicsRequestConfig(projectId = projectId, range = range, from = from, to = to, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, brandKind = brandKind, analysis = analysis, topic = topic, query = query, brand = brand, sort = sort, sortDir = sortDir, page = page, perPage = perPage, output = output)
+    fun getSentimentTopicsWithHttpInfo(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, model: ModelGetSentimentTopics?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindGetSentimentTopics?, analysis: kotlin.String?, topic: kotlin.String?, query: kotlin.String?, brand: kotlin.String?, sort: SortGetSentimentTopics?, sortDir: SortDirGetSentimentTopics?, page: kotlin.Int?, perPage: kotlin.Int?, output: OutputGetSentimentTopics?) : ApiResponse<SentimentTopicsResponse?> {
+        val localVariableConfig = getSentimentTopicsRequestConfig(projectId = projectId, range = range, from = from, to = to, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, brandKind = brandKind, analysis = analysis, topic = topic, query = query, brand = brand, sort = sort, sortDir = sortDir, page = page, perPage = perPage, output = output)
 
         return request<Unit, SentimentTopicsResponse>(
             localVariableConfig
@@ -542,6 +550,7 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param analysis One sentiment level or a comma-separated list: very_positive, positive, neutral, negative, very_negative (optional)
@@ -555,7 +564,7 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
      * @param output Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
      * @return RequestConfig
      */
-    fun getSentimentTopicsRequestConfig(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, model: ModelGetSentimentTopics?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindGetSentimentTopics?, analysis: kotlin.String?, topic: kotlin.String?, query: kotlin.String?, brand: kotlin.String?, sort: SortGetSentimentTopics?, sortDir: SortDirGetSentimentTopics?, page: kotlin.Int?, perPage: kotlin.Int?, output: OutputGetSentimentTopics?) : RequestConfig<Unit> {
+    fun getSentimentTopicsRequestConfig(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, model: ModelGetSentimentTopics?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindGetSentimentTopics?, analysis: kotlin.String?, topic: kotlin.String?, query: kotlin.String?, brand: kotlin.String?, sort: SortGetSentimentTopics?, sortDir: SortDirGetSentimentTopics?, page: kotlin.Int?, perPage: kotlin.Int?, output: OutputGetSentimentTopics?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -577,6 +586,9 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))
@@ -768,6 +780,7 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param from Start of the window. Sent alone, the window runs from it to the end of today. A from later than to, or a window longer than 1,500 days, returns 422 ERR_INVALID_PARAM. (optional)
      * @param to End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. Sent without from, the window covers the 30 days that end on it. (optional)
@@ -782,8 +795,8 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listSentimentRecords(projectId: kotlin.Int, competitorId: kotlin.Int? = null, brandOnly: kotlin.Boolean? = null, analysis: kotlin.String? = null, model: ModelListSentimentRecords? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20) : SentimentsResponse {
-        val localVarResponse = listSentimentRecordsWithHttpInfo(projectId = projectId, competitorId = competitorId, brandOnly = brandOnly, analysis = analysis, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, from = from, to = to, page = page, perPage = perPage)
+    fun listSentimentRecords(projectId: kotlin.Int, competitorId: kotlin.Int? = null, brandOnly: kotlin.Boolean? = null, analysis: kotlin.String? = null, model: ModelListSentimentRecords? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20) : SentimentsResponse {
+        val localVarResponse = listSentimentRecordsWithHttpInfo(projectId = projectId, competitorId = competitorId, brandOnly = brandOnly, analysis = analysis, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, from = from, to = to, page = page, perPage = perPage)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as SentimentsResponse
@@ -811,6 +824,7 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param from Start of the window. Sent alone, the window runs from it to the end of today. A from later than to, or a window longer than 1,500 days, returns 422 ERR_INVALID_PARAM. (optional)
      * @param to End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. Sent without from, the window covers the 30 days that end on it. (optional)
@@ -822,8 +836,8 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listSentimentRecordsWithHttpInfo(projectId: kotlin.Int, competitorId: kotlin.Int?, brandOnly: kotlin.Boolean?, analysis: kotlin.String?, model: ModelListSentimentRecords?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, page: kotlin.Int?, perPage: kotlin.Int?) : ApiResponse<SentimentsResponse?> {
-        val localVariableConfig = listSentimentRecordsRequestConfig(projectId = projectId, competitorId = competitorId, brandOnly = brandOnly, analysis = analysis, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, from = from, to = to, page = page, perPage = perPage)
+    fun listSentimentRecordsWithHttpInfo(projectId: kotlin.Int, competitorId: kotlin.Int?, brandOnly: kotlin.Boolean?, analysis: kotlin.String?, model: ModelListSentimentRecords?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, page: kotlin.Int?, perPage: kotlin.Int?) : ApiResponse<SentimentsResponse?> {
+        val localVariableConfig = listSentimentRecordsRequestConfig(projectId = projectId, competitorId = competitorId, brandOnly = brandOnly, analysis = analysis, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, from = from, to = to, page = page, perPage = perPage)
 
         return request<Unit, SentimentsResponse>(
             localVariableConfig
@@ -840,6 +854,7 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param from Start of the window. Sent alone, the window runs from it to the end of today. A from later than to, or a window longer than 1,500 days, returns 422 ERR_INVALID_PARAM. (optional)
      * @param to End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. Sent without from, the window covers the 30 days that end on it. (optional)
@@ -847,7 +862,7 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
      * @param perPage  (optional, default to 20)
      * @return RequestConfig
      */
-    fun listSentimentRecordsRequestConfig(projectId: kotlin.Int, competitorId: kotlin.Int?, brandOnly: kotlin.Boolean?, analysis: kotlin.String?, model: ModelListSentimentRecords?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, page: kotlin.Int?, perPage: kotlin.Int?) : RequestConfig<Unit> {
+    fun listSentimentRecordsRequestConfig(projectId: kotlin.Int, competitorId: kotlin.Int?, brandOnly: kotlin.Boolean?, analysis: kotlin.String?, model: ModelListSentimentRecords?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, page: kotlin.Int?, perPage: kotlin.Int?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -869,6 +884,9 @@ open class SentimentsApi(basePath: kotlin.String = defaultBasePath, client: Call
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))

@@ -23,6 +23,7 @@
 
 package ai.llmpulse.sdk.models
 
+import ai.llmpulse.sdk.models.TrackingLocation
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -32,6 +33,7 @@ import com.squareup.moshi.JsonClass
  *
  * @param countryCode 
  * @param languageCode 
+ * @param location 
  */
 
 
@@ -41,7 +43,10 @@ data class AnswerDetailsLocale (
     val countryCode: kotlin.String? = null,
 
     @Json(name = "language_code")
-    val languageCode: kotlin.String? = null
+    val languageCode: kotlin.String? = null,
+
+    @Json(name = "location")
+    val location: TrackingLocation? = null
 
 ) {
 

@@ -6,6 +6,7 @@
 | ------------ | ------------- | ------------- | ------------- |
 | **id** | **kotlin.Int** |  |  [optional] |
 | **rawInput** | **kotlin.String** |  |  [optional] |
+| **locationId** | **kotlin.Int** |  |  [optional] |
 | **status** | [**inline**](#Status) |  |  [optional] |
 
 

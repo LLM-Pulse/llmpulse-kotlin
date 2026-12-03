@@ -32,6 +32,7 @@ import com.squareup.moshi.JsonClass
  *
  * @param id 
  * @param rawInput 
+ * @param locationId 
  * @param status 
  */
 
@@ -43,6 +44,9 @@ data class PromptsCreateResponseDataInner (
 
     @Json(name = "raw_input")
     val rawInput: kotlin.String? = null,
+
+    @Json(name = "location_id")
+    val locationId: kotlin.Int? = null,
 
     @Json(name = "status")
     val status: PromptsCreateResponseDataInner.Status? = null

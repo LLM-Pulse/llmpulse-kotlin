@@ -104,6 +104,7 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      * @param granularity  (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -117,8 +118,8 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAiModelInsightsSummary(projectId: kotlin.Int, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, granularity: GranularityGetAiModelInsightsSummary? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, promptType: kotlin.String? = null, brandKind: BrandKindGetAiModelInsightsSummary? = null, competitors: kotlin.String? = null) : AiModelInsightsSummaryResponse {
-        val localVarResponse = getAiModelInsightsSummaryWithHttpInfo(projectId = projectId, range = range, from = from, to = to, granularity = granularity, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, promptType = promptType, brandKind = brandKind, competitors = competitors)
+    fun getAiModelInsightsSummary(projectId: kotlin.Int, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, granularity: GranularityGetAiModelInsightsSummary? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, promptType: kotlin.String? = null, brandKind: BrandKindGetAiModelInsightsSummary? = null, competitors: kotlin.String? = null) : AiModelInsightsSummaryResponse {
+        val localVarResponse = getAiModelInsightsSummaryWithHttpInfo(projectId = projectId, range = range, from = from, to = to, granularity = granularity, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, promptType = promptType, brandKind = brandKind, competitors = competitors)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as AiModelInsightsSummaryResponse
@@ -146,6 +147,7 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      * @param granularity  (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -156,8 +158,8 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAiModelInsightsSummaryWithHttpInfo(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, granularity: GranularityGetAiModelInsightsSummary?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, promptType: kotlin.String?, brandKind: BrandKindGetAiModelInsightsSummary?, competitors: kotlin.String?) : ApiResponse<AiModelInsightsSummaryResponse?> {
-        val localVariableConfig = getAiModelInsightsSummaryRequestConfig(projectId = projectId, range = range, from = from, to = to, granularity = granularity, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, promptType = promptType, brandKind = brandKind, competitors = competitors)
+    fun getAiModelInsightsSummaryWithHttpInfo(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, granularity: GranularityGetAiModelInsightsSummary?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, promptType: kotlin.String?, brandKind: BrandKindGetAiModelInsightsSummary?, competitors: kotlin.String?) : ApiResponse<AiModelInsightsSummaryResponse?> {
+        val localVariableConfig = getAiModelInsightsSummaryRequestConfig(projectId = projectId, range = range, from = from, to = to, granularity = granularity, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, promptType = promptType, brandKind = brandKind, competitors = competitors)
 
         return request<Unit, AiModelInsightsSummaryResponse>(
             localVariableConfig
@@ -174,13 +176,14 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      * @param granularity  (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param competitors Comma-separated competitor IDs (a malformed or unknown ID returns ERR_INVALID_PARAM) (optional)
      * @return RequestConfig
      */
-    fun getAiModelInsightsSummaryRequestConfig(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, granularity: GranularityGetAiModelInsightsSummary?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, promptType: kotlin.String?, brandKind: BrandKindGetAiModelInsightsSummary?, competitors: kotlin.String?) : RequestConfig<Unit> {
+    fun getAiModelInsightsSummaryRequestConfig(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, granularity: GranularityGetAiModelInsightsSummary?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, promptType: kotlin.String?, brandKind: BrandKindGetAiModelInsightsSummary?, competitors: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -202,6 +205,9 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))
@@ -303,6 +309,7 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      * @param granularity  (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -318,8 +325,8 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAiModelPositionDistribution(projectId: kotlin.Int, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, granularity: GranularityGetAiModelPositionDistribution? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, promptType: kotlin.String? = null, brandKind: BrandKindGetAiModelPositionDistribution? = null, model: ModelGetAiModelPositionDistribution? = null, brand1: kotlin.Int? = null, brand2: kotlin.Int? = null) : AiModelPositionDistributionResponse {
-        val localVarResponse = getAiModelPositionDistributionWithHttpInfo(projectId = projectId, range = range, from = from, to = to, granularity = granularity, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, promptType = promptType, brandKind = brandKind, model = model, brand1 = brand1, brand2 = brand2)
+    fun getAiModelPositionDistribution(projectId: kotlin.Int, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, granularity: GranularityGetAiModelPositionDistribution? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, promptType: kotlin.String? = null, brandKind: BrandKindGetAiModelPositionDistribution? = null, model: ModelGetAiModelPositionDistribution? = null, brand1: kotlin.Int? = null, brand2: kotlin.Int? = null) : AiModelPositionDistributionResponse {
+        val localVarResponse = getAiModelPositionDistributionWithHttpInfo(projectId = projectId, range = range, from = from, to = to, granularity = granularity, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, promptType = promptType, brandKind = brandKind, model = model, brand1 = brand1, brand2 = brand2)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as AiModelPositionDistributionResponse
@@ -347,6 +354,7 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      * @param granularity  (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -359,8 +367,8 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAiModelPositionDistributionWithHttpInfo(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, granularity: GranularityGetAiModelPositionDistribution?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, promptType: kotlin.String?, brandKind: BrandKindGetAiModelPositionDistribution?, model: ModelGetAiModelPositionDistribution?, brand1: kotlin.Int?, brand2: kotlin.Int?) : ApiResponse<AiModelPositionDistributionResponse?> {
-        val localVariableConfig = getAiModelPositionDistributionRequestConfig(projectId = projectId, range = range, from = from, to = to, granularity = granularity, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, promptType = promptType, brandKind = brandKind, model = model, brand1 = brand1, brand2 = brand2)
+    fun getAiModelPositionDistributionWithHttpInfo(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, granularity: GranularityGetAiModelPositionDistribution?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, promptType: kotlin.String?, brandKind: BrandKindGetAiModelPositionDistribution?, model: ModelGetAiModelPositionDistribution?, brand1: kotlin.Int?, brand2: kotlin.Int?) : ApiResponse<AiModelPositionDistributionResponse?> {
+        val localVariableConfig = getAiModelPositionDistributionRequestConfig(projectId = projectId, range = range, from = from, to = to, granularity = granularity, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, promptType = promptType, brandKind = brandKind, model = model, brand1 = brand1, brand2 = brand2)
 
         return request<Unit, AiModelPositionDistributionResponse>(
             localVariableConfig
@@ -377,6 +385,7 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      * @param granularity  (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -385,7 +394,7 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      * @param brand2  (optional)
      * @return RequestConfig
      */
-    fun getAiModelPositionDistributionRequestConfig(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, granularity: GranularityGetAiModelPositionDistribution?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, promptType: kotlin.String?, brandKind: BrandKindGetAiModelPositionDistribution?, model: ModelGetAiModelPositionDistribution?, brand1: kotlin.Int?, brand2: kotlin.Int?) : RequestConfig<Unit> {
+    fun getAiModelPositionDistributionRequestConfig(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, granularity: GranularityGetAiModelPositionDistribution?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, promptType: kotlin.String?, brandKind: BrandKindGetAiModelPositionDistribution?, model: ModelGetAiModelPositionDistribution?, brand1: kotlin.Int?, brand2: kotlin.Int?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -407,6 +416,9 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))
@@ -487,6 +499,7 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      * @param granularity  (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -501,8 +514,8 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAiOverviewResults(projectId: kotlin.Int, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, granularity: GranularityGetAiOverviewResults? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, promptType: kotlin.String? = null, brandKind: BrandKindGetAiOverviewResults? = null, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20) : AiOverviewResultsResponse {
-        val localVarResponse = getAiOverviewResultsWithHttpInfo(projectId = projectId, range = range, from = from, to = to, granularity = granularity, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, promptType = promptType, brandKind = brandKind, page = page, perPage = perPage)
+    fun getAiOverviewResults(projectId: kotlin.Int, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, granularity: GranularityGetAiOverviewResults? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, promptType: kotlin.String? = null, brandKind: BrandKindGetAiOverviewResults? = null, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20) : AiOverviewResultsResponse {
+        val localVarResponse = getAiOverviewResultsWithHttpInfo(projectId = projectId, range = range, from = from, to = to, granularity = granularity, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, promptType = promptType, brandKind = brandKind, page = page, perPage = perPage)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as AiOverviewResultsResponse
@@ -530,6 +543,7 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      * @param granularity  (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -541,8 +555,8 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAiOverviewResultsWithHttpInfo(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, granularity: GranularityGetAiOverviewResults?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, promptType: kotlin.String?, brandKind: BrandKindGetAiOverviewResults?, page: kotlin.Int?, perPage: kotlin.Int?) : ApiResponse<AiOverviewResultsResponse?> {
-        val localVariableConfig = getAiOverviewResultsRequestConfig(projectId = projectId, range = range, from = from, to = to, granularity = granularity, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, promptType = promptType, brandKind = brandKind, page = page, perPage = perPage)
+    fun getAiOverviewResultsWithHttpInfo(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, granularity: GranularityGetAiOverviewResults?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, promptType: kotlin.String?, brandKind: BrandKindGetAiOverviewResults?, page: kotlin.Int?, perPage: kotlin.Int?) : ApiResponse<AiOverviewResultsResponse?> {
+        val localVariableConfig = getAiOverviewResultsRequestConfig(projectId = projectId, range = range, from = from, to = to, granularity = granularity, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, promptType = promptType, brandKind = brandKind, page = page, perPage = perPage)
 
         return request<Unit, AiOverviewResultsResponse>(
             localVariableConfig
@@ -559,6 +573,7 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      * @param granularity  (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -566,7 +581,7 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      * @param perPage  (optional, default to 20)
      * @return RequestConfig
      */
-    fun getAiOverviewResultsRequestConfig(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, granularity: GranularityGetAiOverviewResults?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, promptType: kotlin.String?, brandKind: BrandKindGetAiOverviewResults?, page: kotlin.Int?, perPage: kotlin.Int?) : RequestConfig<Unit> {
+    fun getAiOverviewResultsRequestConfig(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, granularity: GranularityGetAiOverviewResults?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, promptType: kotlin.String?, brandKind: BrandKindGetAiOverviewResults?, page: kotlin.Int?, perPage: kotlin.Int?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -588,6 +603,9 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))
@@ -663,6 +681,7 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      * @param model The model whose declines to read, whether or not it is enabled for the API key&#39;s user. Default: gemini. Any other model returns 422 ERR_INVALID_PARAM (invalid model). (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -677,8 +696,8 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getDeclinedAnswers(projectId: kotlin.Int, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, model: ModelGetDeclinedAnswers? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, promptType: kotlin.String? = null, brandKind: BrandKindGetDeclinedAnswers? = null, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20) : AiModelDeclinedAnswersResponse {
-        val localVarResponse = getDeclinedAnswersWithHttpInfo(projectId = projectId, range = range, from = from, to = to, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, promptType = promptType, brandKind = brandKind, page = page, perPage = perPage)
+    fun getDeclinedAnswers(projectId: kotlin.Int, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, model: ModelGetDeclinedAnswers? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, promptType: kotlin.String? = null, brandKind: BrandKindGetDeclinedAnswers? = null, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20) : AiModelDeclinedAnswersResponse {
+        val localVarResponse = getDeclinedAnswersWithHttpInfo(projectId = projectId, range = range, from = from, to = to, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, promptType = promptType, brandKind = brandKind, page = page, perPage = perPage)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as AiModelDeclinedAnswersResponse
@@ -706,6 +725,7 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      * @param model The model whose declines to read, whether or not it is enabled for the API key&#39;s user. Default: gemini. Any other model returns 422 ERR_INVALID_PARAM (invalid model). (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -717,8 +737,8 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getDeclinedAnswersWithHttpInfo(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, model: ModelGetDeclinedAnswers?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, promptType: kotlin.String?, brandKind: BrandKindGetDeclinedAnswers?, page: kotlin.Int?, perPage: kotlin.Int?) : ApiResponse<AiModelDeclinedAnswersResponse?> {
-        val localVariableConfig = getDeclinedAnswersRequestConfig(projectId = projectId, range = range, from = from, to = to, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, promptType = promptType, brandKind = brandKind, page = page, perPage = perPage)
+    fun getDeclinedAnswersWithHttpInfo(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, model: ModelGetDeclinedAnswers?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, promptType: kotlin.String?, brandKind: BrandKindGetDeclinedAnswers?, page: kotlin.Int?, perPage: kotlin.Int?) : ApiResponse<AiModelDeclinedAnswersResponse?> {
+        val localVariableConfig = getDeclinedAnswersRequestConfig(projectId = projectId, range = range, from = from, to = to, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, promptType = promptType, brandKind = brandKind, page = page, perPage = perPage)
 
         return request<Unit, AiModelDeclinedAnswersResponse>(
             localVariableConfig
@@ -735,6 +755,7 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      * @param model The model whose declines to read, whether or not it is enabled for the API key&#39;s user. Default: gemini. Any other model returns 422 ERR_INVALID_PARAM (invalid model). (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
@@ -742,7 +763,7 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
      * @param perPage  (optional, default to 20)
      * @return RequestConfig
      */
-    fun getDeclinedAnswersRequestConfig(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, model: ModelGetDeclinedAnswers?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, promptType: kotlin.String?, brandKind: BrandKindGetDeclinedAnswers?, page: kotlin.Int?, perPage: kotlin.Int?) : RequestConfig<Unit> {
+    fun getDeclinedAnswersRequestConfig(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, model: ModelGetDeclinedAnswers?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, promptType: kotlin.String?, brandKind: BrandKindGetDeclinedAnswers?, page: kotlin.Int?, perPage: kotlin.Int?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -764,6 +785,9 @@ open class AIModelInsightsApi(basePath: kotlin.String = defaultBasePath, client:
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))

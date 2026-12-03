@@ -28,6 +28,7 @@ import okhttp3.Call
 import okhttp3.HttpUrl
 
 import ai.llmpulse.sdk.models.ApiError
+import ai.llmpulse.sdk.models.LocationMetricsResponse
 import ai.llmpulse.sdk.models.PromptSummaryResponse
 import ai.llmpulse.sdk.models.SovResponse
 import ai.llmpulse.sdk.models.SummaryResponse
@@ -56,6 +57,216 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
         val defaultBasePath: String by lazy {
             System.getProperties().getProperty(ApiClient.BASE_URL_KEY, "https://api.llmpulse.ai/api/v1")
         }
+    }
+
+    /**
+     * enum for parameter model
+     */
+     enum class ModelGetLocationMetrics(val value: kotlin.String) {
+         @Json(name = "chatgpt") chatgpt("chatgpt"),
+         @Json(name = "perplexity") perplexity("perplexity"),
+         @Json(name = "ai_mode") ai_mode("ai_mode"),
+         @Json(name = "ai_overview") ai_overview("ai_overview"),
+         @Json(name = "gemini") gemini("gemini"),
+         @Json(name = "copilot") copilot("copilot"),
+         @Json(name = "amazon_rufus") amazon_rufus("amazon_rufus"),
+         @Json(name = "claude") claude("claude"),
+         @Json(name = "grok") grok("grok"),
+         @Json(name = "deepseek") deepseek("deepseek"),
+         @Json(name = "naver_ai") naver_ai("naver_ai"),
+         @Json(name = "baidu_ai") baidu_ai("baidu_ai"),
+         @Json(name = "meta_ai") meta_ai("meta_ai"),
+         @Json(name = "naver_ai_tab") naver_ai_tab("naver_ai_tab"),
+         @Json(name = "qwen") qwen("qwen"),
+         @Json(name = "doubao") doubao("doubao"),
+         @Json(name = "bing_ai_mode") bing_ai_mode("bing_ai_mode"),
+         @Json(name = "bing_ai_overview") bing_ai_overview("bing_ai_overview");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter brandKind
+     */
+     enum class BrandKindGetLocationMetrics(val value: kotlin.String) {
+         @Json(name = "brand") brand("brand"),
+         @Json(name = "brand_other") brand_other("brand_other"),
+         @Json(name = "non_brand") non_brand("non_brand");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter output
+     */
+     enum class OutputGetLocationMetrics(val value: kotlin.String) {
+         @Json(name = "flat") flat("flat"),
+         @Json(name = "csv") csv("csv");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * GET /metrics/locations
+     * Per-location visibility metrics
+     * Per-location AI visibility comparison for every saved tracking location in the project. Returns Mention Rate, country baseline (matching unlocated prompts in the same country restricted to models that answered the location) and delta in percentage points, AI Visibility Score, average mention position, local leader (brand or active competitor on non_brand prompts only), models asked, and per-model breakdown. Supports flat and CSV output. Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE.
+     * @param projectId Project ID
+     * @param range Number of days to look back, today included. Required unless from is given, and from/to win when both are given: a request with neither range nor from, or a range that is not a plain positive number (even beside from/to), returns 422 ERR_INVALID_PARAM. (optional)
+     * @param from Start of the window, instead of range (to then defaults to the end of today). Required unless range is given. (optional)
+     * @param to End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. (optional)
+     * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
+     * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
+     * @param collectionIds Tags (collections) to include at once, as a union: one ID or a comma-separated list, e.g. collection_ids&#x3D;12,15 (collection_ids[]&#x3D;12&amp;collection_ids[]&#x3D;15 is also accepted). Combines with collection_id. An ID outside the project returns 422 ERR_INVALID_PARAM. (optional)
+     * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
+     * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
+     * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
+     * @param output Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
+     * @return LocationMetricsResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getLocationMetrics(projectId: kotlin.Int, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, model: ModelGetLocationMetrics? = null, collectionId: kotlin.String? = null, collectionIds: kotlin.collections.List<kotlin.Int>? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, brandKind: BrandKindGetLocationMetrics? = null, output: OutputGetLocationMetrics? = null) : LocationMetricsResponse {
+        val localVarResponse = getLocationMetricsWithHttpInfo(projectId = projectId, range = range, from = from, to = to, model = model, collectionId = collectionId, collectionIds = collectionIds, countryCode = countryCode, locationId = locationId, languageCode = languageCode, brandKind = brandKind, output = output)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as LocationMetricsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /metrics/locations
+     * Per-location visibility metrics
+     * Per-location AI visibility comparison for every saved tracking location in the project. Returns Mention Rate, country baseline (matching unlocated prompts in the same country restricted to models that answered the location) and delta in percentage points, AI Visibility Score, average mention position, local leader (brand or active competitor on non_brand prompts only), models asked, and per-model breakdown. Supports flat and CSV output. Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE.
+     * @param projectId Project ID
+     * @param range Number of days to look back, today included. Required unless from is given, and from/to win when both are given: a request with neither range nor from, or a range that is not a plain positive number (even beside from/to), returns 422 ERR_INVALID_PARAM. (optional)
+     * @param from Start of the window, instead of range (to then defaults to the end of today). Required unless range is given. (optional)
+     * @param to End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. (optional)
+     * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
+     * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
+     * @param collectionIds Tags (collections) to include at once, as a union: one ID or a comma-separated list, e.g. collection_ids&#x3D;12,15 (collection_ids[]&#x3D;12&amp;collection_ids[]&#x3D;15 is also accepted). Combines with collection_id. An ID outside the project returns 422 ERR_INVALID_PARAM. (optional)
+     * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
+     * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
+     * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
+     * @param output Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
+     * @return ApiResponse<LocationMetricsResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getLocationMetricsWithHttpInfo(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, model: ModelGetLocationMetrics?, collectionId: kotlin.String?, collectionIds: kotlin.collections.List<kotlin.Int>?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindGetLocationMetrics?, output: OutputGetLocationMetrics?) : ApiResponse<LocationMetricsResponse?> {
+        val localVariableConfig = getLocationMetricsRequestConfig(projectId = projectId, range = range, from = from, to = to, model = model, collectionId = collectionId, collectionIds = collectionIds, countryCode = countryCode, locationId = locationId, languageCode = languageCode, brandKind = brandKind, output = output)
+
+        return request<Unit, LocationMetricsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation getLocationMetrics
+     *
+     * @param projectId Project ID
+     * @param range Number of days to look back, today included. Required unless from is given, and from/to win when both are given: a request with neither range nor from, or a range that is not a plain positive number (even beside from/to), returns 422 ERR_INVALID_PARAM. (optional)
+     * @param from Start of the window, instead of range (to then defaults to the end of today). Required unless range is given. (optional)
+     * @param to End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. (optional)
+     * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
+     * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
+     * @param collectionIds Tags (collections) to include at once, as a union: one ID or a comma-separated list, e.g. collection_ids&#x3D;12,15 (collection_ids[]&#x3D;12&amp;collection_ids[]&#x3D;15 is also accepted). Combines with collection_id. An ID outside the project returns 422 ERR_INVALID_PARAM. (optional)
+     * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
+     * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
+     * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
+     * @param output Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
+     * @return RequestConfig
+     */
+    fun getLocationMetricsRequestConfig(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, model: ModelGetLocationMetrics?, collectionId: kotlin.String?, collectionIds: kotlin.collections.List<kotlin.Int>?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindGetLocationMetrics?, output: OutputGetLocationMetrics?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("project_id", listOf(projectId.toString()))
+                if (range != null) {
+                    put("range", listOf(range.toString()))
+                }
+                if (from != null) {
+                    put("from", listOf(parseDateToQueryString<java.time.OffsetDateTime>(from)))
+                }
+                if (to != null) {
+                    put("to", listOf(parseDateToQueryString<java.time.OffsetDateTime>(to)))
+                }
+                if (model != null) {
+                    put("model", listOf(model.value))
+                }
+                if (collectionId != null) {
+                    put("collection_id", listOf(collectionId.toString()))
+                }
+                if (collectionIds != null) {
+                    put("collection_ids", toMultiValue(collectionIds.toList(), "csv"))
+                }
+                if (countryCode != null) {
+                    put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
+                }
+                if (languageCode != null) {
+                    put("language_code", listOf(languageCode.toString()))
+                }
+                if (brandKind != null) {
+                    put("brand_kind", listOf(brandKind.value))
+                }
+                if (output != null) {
+                    put("output", listOf(output.value))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/metrics/locations",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
     }
 
     /**
@@ -194,6 +405,7 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
@@ -212,8 +424,8 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getPromptSummary(projectId: kotlin.Int, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, breakdown: BreakdownGetPromptSummary? = null, model: ModelGetPromptSummary? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, prompt: kotlin.Int? = null, promptType: kotlin.String? = null, brandKind: BrandKindGetPromptSummary? = null, sort: SortGetPromptSummary? = SortGetPromptSummary.responses, sortDir: SortDirGetPromptSummary? = SortDirGetPromptSummary.desc, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, output: OutputGetPromptSummary? = null) : PromptSummaryResponse {
-        val localVarResponse = getPromptSummaryWithHttpInfo(projectId = projectId, range = range, from = from, to = to, breakdown = breakdown, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, prompt = prompt, promptType = promptType, brandKind = brandKind, sort = sort, sortDir = sortDir, page = page, perPage = perPage, output = output)
+    fun getPromptSummary(projectId: kotlin.Int, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, breakdown: BreakdownGetPromptSummary? = null, model: ModelGetPromptSummary? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, prompt: kotlin.Int? = null, promptType: kotlin.String? = null, brandKind: BrandKindGetPromptSummary? = null, sort: SortGetPromptSummary? = SortGetPromptSummary.responses, sortDir: SortDirGetPromptSummary? = SortDirGetPromptSummary.desc, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, output: OutputGetPromptSummary? = null) : PromptSummaryResponse {
+        val localVarResponse = getPromptSummaryWithHttpInfo(projectId = projectId, range = range, from = from, to = to, breakdown = breakdown, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, prompt = prompt, promptType = promptType, brandKind = brandKind, sort = sort, sortDir = sortDir, page = page, perPage = perPage, output = output)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as PromptSummaryResponse
@@ -242,6 +454,7 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
@@ -257,8 +470,8 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getPromptSummaryWithHttpInfo(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, breakdown: BreakdownGetPromptSummary?, model: ModelGetPromptSummary?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetPromptSummary?, sort: SortGetPromptSummary?, sortDir: SortDirGetPromptSummary?, page: kotlin.Int?, perPage: kotlin.Int?, output: OutputGetPromptSummary?) : ApiResponse<PromptSummaryResponse?> {
-        val localVariableConfig = getPromptSummaryRequestConfig(projectId = projectId, range = range, from = from, to = to, breakdown = breakdown, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, prompt = prompt, promptType = promptType, brandKind = brandKind, sort = sort, sortDir = sortDir, page = page, perPage = perPage, output = output)
+    fun getPromptSummaryWithHttpInfo(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, breakdown: BreakdownGetPromptSummary?, model: ModelGetPromptSummary?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetPromptSummary?, sort: SortGetPromptSummary?, sortDir: SortDirGetPromptSummary?, page: kotlin.Int?, perPage: kotlin.Int?, output: OutputGetPromptSummary?) : ApiResponse<PromptSummaryResponse?> {
+        val localVariableConfig = getPromptSummaryRequestConfig(projectId = projectId, range = range, from = from, to = to, breakdown = breakdown, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, prompt = prompt, promptType = promptType, brandKind = brandKind, sort = sort, sortDir = sortDir, page = page, perPage = perPage, output = output)
 
         return request<Unit, PromptSummaryResponse>(
             localVariableConfig
@@ -276,6 +489,7 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
@@ -287,7 +501,7 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param output Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
      * @return RequestConfig
      */
-    fun getPromptSummaryRequestConfig(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, breakdown: BreakdownGetPromptSummary?, model: ModelGetPromptSummary?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetPromptSummary?, sort: SortGetPromptSummary?, sortDir: SortDirGetPromptSummary?, page: kotlin.Int?, perPage: kotlin.Int?, output: OutputGetPromptSummary?) : RequestConfig<Unit> {
+    fun getPromptSummaryRequestConfig(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, breakdown: BreakdownGetPromptSummary?, model: ModelGetPromptSummary?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetPromptSummary?, sort: SortGetPromptSummary?, sortDir: SortDirGetPromptSummary?, page: kotlin.Int?, perPage: kotlin.Int?, output: OutputGetPromptSummary?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -312,6 +526,9 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))
@@ -476,6 +693,7 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param output Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
      * @param view Which Share of Voice projection to flatten. It applies only together with &#39;output&#39;; an unknown value returns 422 ERR_INVALID_PARAM with or without it. &#39;over_time&#39; (default) is one row per date and actor, &#39;current&#39; the ranked snapshot, &#39;breakdown&#39; the Top 4 plus Others. (optional, default to View.over_time)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param includeProject  (optional, default to true)
      * @return SovResponse
@@ -487,8 +705,8 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getShareOfVoice(projectId: kotlin.Int, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, granularity: GranularityGetShareOfVoice? = null, competitors: kotlin.String? = null, model: ModelGetShareOfVoice? = null, collectionId: kotlin.String? = null, prompt: kotlin.Int? = null, promptType: kotlin.String? = null, brandKind: BrandKindGetShareOfVoice? = null, output: OutputGetShareOfVoice? = null, view: ViewGetShareOfVoice? = ViewGetShareOfVoice.over_time, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, includeProject: kotlin.Boolean? = true) : SovResponse {
-        val localVarResponse = getShareOfVoiceWithHttpInfo(projectId = projectId, range = range, from = from, to = to, granularity = granularity, competitors = competitors, model = model, collectionId = collectionId, prompt = prompt, promptType = promptType, brandKind = brandKind, output = output, view = view, countryCode = countryCode, languageCode = languageCode, includeProject = includeProject)
+    fun getShareOfVoice(projectId: kotlin.Int, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, granularity: GranularityGetShareOfVoice? = null, competitors: kotlin.String? = null, model: ModelGetShareOfVoice? = null, collectionId: kotlin.String? = null, prompt: kotlin.Int? = null, promptType: kotlin.String? = null, brandKind: BrandKindGetShareOfVoice? = null, output: OutputGetShareOfVoice? = null, view: ViewGetShareOfVoice? = ViewGetShareOfVoice.over_time, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, includeProject: kotlin.Boolean? = true) : SovResponse {
+        val localVarResponse = getShareOfVoiceWithHttpInfo(projectId = projectId, range = range, from = from, to = to, granularity = granularity, competitors = competitors, model = model, collectionId = collectionId, prompt = prompt, promptType = promptType, brandKind = brandKind, output = output, view = view, countryCode = countryCode, locationId = locationId, languageCode = languageCode, includeProject = includeProject)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as SovResponse
@@ -523,6 +741,7 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param output Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
      * @param view Which Share of Voice projection to flatten. It applies only together with &#39;output&#39;; an unknown value returns 422 ERR_INVALID_PARAM with or without it. &#39;over_time&#39; (default) is one row per date and actor, &#39;current&#39; the ranked snapshot, &#39;breakdown&#39; the Top 4 plus Others. (optional, default to View.over_time)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param includeProject  (optional, default to true)
      * @return ApiResponse<SovResponse?>
@@ -531,8 +750,8 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getShareOfVoiceWithHttpInfo(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, granularity: GranularityGetShareOfVoice?, competitors: kotlin.String?, model: ModelGetShareOfVoice?, collectionId: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetShareOfVoice?, output: OutputGetShareOfVoice?, view: ViewGetShareOfVoice?, countryCode: kotlin.String?, languageCode: kotlin.String?, includeProject: kotlin.Boolean?) : ApiResponse<SovResponse?> {
-        val localVariableConfig = getShareOfVoiceRequestConfig(projectId = projectId, range = range, from = from, to = to, granularity = granularity, competitors = competitors, model = model, collectionId = collectionId, prompt = prompt, promptType = promptType, brandKind = brandKind, output = output, view = view, countryCode = countryCode, languageCode = languageCode, includeProject = includeProject)
+    fun getShareOfVoiceWithHttpInfo(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, granularity: GranularityGetShareOfVoice?, competitors: kotlin.String?, model: ModelGetShareOfVoice?, collectionId: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetShareOfVoice?, output: OutputGetShareOfVoice?, view: ViewGetShareOfVoice?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, includeProject: kotlin.Boolean?) : ApiResponse<SovResponse?> {
+        val localVariableConfig = getShareOfVoiceRequestConfig(projectId = projectId, range = range, from = from, to = to, granularity = granularity, competitors = competitors, model = model, collectionId = collectionId, prompt = prompt, promptType = promptType, brandKind = brandKind, output = output, view = view, countryCode = countryCode, locationId = locationId, languageCode = languageCode, includeProject = includeProject)
 
         return request<Unit, SovResponse>(
             localVariableConfig
@@ -556,11 +775,12 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param output Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
      * @param view Which Share of Voice projection to flatten. It applies only together with &#39;output&#39;; an unknown value returns 422 ERR_INVALID_PARAM with or without it. &#39;over_time&#39; (default) is one row per date and actor, &#39;current&#39; the ranked snapshot, &#39;breakdown&#39; the Top 4 plus Others. (optional, default to View.over_time)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param includeProject  (optional, default to true)
      * @return RequestConfig
      */
-    fun getShareOfVoiceRequestConfig(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, granularity: GranularityGetShareOfVoice?, competitors: kotlin.String?, model: ModelGetShareOfVoice?, collectionId: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetShareOfVoice?, output: OutputGetShareOfVoice?, view: ViewGetShareOfVoice?, countryCode: kotlin.String?, languageCode: kotlin.String?, includeProject: kotlin.Boolean?) : RequestConfig<Unit> {
+    fun getShareOfVoiceRequestConfig(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, granularity: GranularityGetShareOfVoice?, competitors: kotlin.String?, model: ModelGetShareOfVoice?, collectionId: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetShareOfVoice?, output: OutputGetShareOfVoice?, view: ViewGetShareOfVoice?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, includeProject: kotlin.Boolean?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -603,6 +823,9 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))
@@ -728,6 +951,7 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param output Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param includeProject  (optional, default to true)
      * @return SummaryResponse
@@ -739,8 +963,8 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getSummary(projectId: kotlin.Int, metrics: kotlin.String? = null, granularity: GranularityGetSummary? = null, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, competitors: kotlin.String? = null, model: ModelGetSummary? = null, collectionId: kotlin.String? = null, prompt: kotlin.Int? = null, promptType: kotlin.String? = null, brandKind: BrandKindGetSummary? = null, output: OutputGetSummary? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, includeProject: kotlin.Boolean? = true) : SummaryResponse {
-        val localVarResponse = getSummaryWithHttpInfo(projectId = projectId, metrics = metrics, granularity = granularity, range = range, from = from, to = to, competitors = competitors, model = model, collectionId = collectionId, prompt = prompt, promptType = promptType, brandKind = brandKind, output = output, countryCode = countryCode, languageCode = languageCode, includeProject = includeProject)
+    fun getSummary(projectId: kotlin.Int, metrics: kotlin.String? = null, granularity: GranularityGetSummary? = null, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, competitors: kotlin.String? = null, model: ModelGetSummary? = null, collectionId: kotlin.String? = null, prompt: kotlin.Int? = null, promptType: kotlin.String? = null, brandKind: BrandKindGetSummary? = null, output: OutputGetSummary? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, includeProject: kotlin.Boolean? = true) : SummaryResponse {
+        val localVarResponse = getSummaryWithHttpInfo(projectId = projectId, metrics = metrics, granularity = granularity, range = range, from = from, to = to, competitors = competitors, model = model, collectionId = collectionId, prompt = prompt, promptType = promptType, brandKind = brandKind, output = output, countryCode = countryCode, locationId = locationId, languageCode = languageCode, includeProject = includeProject)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as SummaryResponse
@@ -775,6 +999,7 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param output Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param includeProject  (optional, default to true)
      * @return ApiResponse<SummaryResponse?>
@@ -783,8 +1008,8 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getSummaryWithHttpInfo(projectId: kotlin.Int, metrics: kotlin.String?, granularity: GranularityGetSummary?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, competitors: kotlin.String?, model: ModelGetSummary?, collectionId: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetSummary?, output: OutputGetSummary?, countryCode: kotlin.String?, languageCode: kotlin.String?, includeProject: kotlin.Boolean?) : ApiResponse<SummaryResponse?> {
-        val localVariableConfig = getSummaryRequestConfig(projectId = projectId, metrics = metrics, granularity = granularity, range = range, from = from, to = to, competitors = competitors, model = model, collectionId = collectionId, prompt = prompt, promptType = promptType, brandKind = brandKind, output = output, countryCode = countryCode, languageCode = languageCode, includeProject = includeProject)
+    fun getSummaryWithHttpInfo(projectId: kotlin.Int, metrics: kotlin.String?, granularity: GranularityGetSummary?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, competitors: kotlin.String?, model: ModelGetSummary?, collectionId: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetSummary?, output: OutputGetSummary?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, includeProject: kotlin.Boolean?) : ApiResponse<SummaryResponse?> {
+        val localVariableConfig = getSummaryRequestConfig(projectId = projectId, metrics = metrics, granularity = granularity, range = range, from = from, to = to, competitors = competitors, model = model, collectionId = collectionId, prompt = prompt, promptType = promptType, brandKind = brandKind, output = output, countryCode = countryCode, locationId = locationId, languageCode = languageCode, includeProject = includeProject)
 
         return request<Unit, SummaryResponse>(
             localVariableConfig
@@ -808,11 +1033,12 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param output Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param includeProject  (optional, default to true)
      * @return RequestConfig
      */
-    fun getSummaryRequestConfig(projectId: kotlin.Int, metrics: kotlin.String?, granularity: GranularityGetSummary?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, competitors: kotlin.String?, model: ModelGetSummary?, collectionId: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetSummary?, output: OutputGetSummary?, countryCode: kotlin.String?, languageCode: kotlin.String?, includeProject: kotlin.Boolean?) : RequestConfig<Unit> {
+    fun getSummaryRequestConfig(projectId: kotlin.Int, metrics: kotlin.String?, granularity: GranularityGetSummary?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, competitors: kotlin.String?, model: ModelGetSummary?, collectionId: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetSummary?, output: OutputGetSummary?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, includeProject: kotlin.Boolean?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -855,6 +1081,9 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))
@@ -976,6 +1205,7 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
@@ -991,8 +1221,8 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getTimeseries(projectId: kotlin.Int, metrics: kotlin.String? = null, granularity: GranularityGetTimeseries? = null, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, competitors: kotlin.String? = null, model: ModelGetTimeseries? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, prompt: kotlin.Int? = null, promptType: kotlin.String? = null, brandKind: BrandKindGetTimeseries? = null, includeProject: kotlin.Boolean? = true, output: OutputGetTimeseries? = null) : TimeseriesResponse {
-        val localVarResponse = getTimeseriesWithHttpInfo(projectId = projectId, metrics = metrics, granularity = granularity, range = range, from = from, to = to, competitors = competitors, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, prompt = prompt, promptType = promptType, brandKind = brandKind, includeProject = includeProject, output = output)
+    fun getTimeseries(projectId: kotlin.Int, metrics: kotlin.String? = null, granularity: GranularityGetTimeseries? = null, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, competitors: kotlin.String? = null, model: ModelGetTimeseries? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, prompt: kotlin.Int? = null, promptType: kotlin.String? = null, brandKind: BrandKindGetTimeseries? = null, includeProject: kotlin.Boolean? = true, output: OutputGetTimeseries? = null) : TimeseriesResponse {
+        val localVarResponse = getTimeseriesWithHttpInfo(projectId = projectId, metrics = metrics, granularity = granularity, range = range, from = from, to = to, competitors = competitors, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, prompt = prompt, promptType = promptType, brandKind = brandKind, includeProject = includeProject, output = output)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as TimeseriesResponse
@@ -1023,6 +1253,7 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
@@ -1035,8 +1266,8 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getTimeseriesWithHttpInfo(projectId: kotlin.Int, metrics: kotlin.String?, granularity: GranularityGetTimeseries?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, competitors: kotlin.String?, model: ModelGetTimeseries?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetTimeseries?, includeProject: kotlin.Boolean?, output: OutputGetTimeseries?) : ApiResponse<TimeseriesResponse?> {
-        val localVariableConfig = getTimeseriesRequestConfig(projectId = projectId, metrics = metrics, granularity = granularity, range = range, from = from, to = to, competitors = competitors, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, prompt = prompt, promptType = promptType, brandKind = brandKind, includeProject = includeProject, output = output)
+    fun getTimeseriesWithHttpInfo(projectId: kotlin.Int, metrics: kotlin.String?, granularity: GranularityGetTimeseries?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, competitors: kotlin.String?, model: ModelGetTimeseries?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetTimeseries?, includeProject: kotlin.Boolean?, output: OutputGetTimeseries?) : ApiResponse<TimeseriesResponse?> {
+        val localVariableConfig = getTimeseriesRequestConfig(projectId = projectId, metrics = metrics, granularity = granularity, range = range, from = from, to = to, competitors = competitors, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, prompt = prompt, promptType = promptType, brandKind = brandKind, includeProject = includeProject, output = output)
 
         return request<Unit, TimeseriesResponse>(
             localVariableConfig
@@ -1056,6 +1287,7 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
@@ -1064,7 +1296,7 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param output Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
      * @return RequestConfig
      */
-    fun getTimeseriesRequestConfig(projectId: kotlin.Int, metrics: kotlin.String?, granularity: GranularityGetTimeseries?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, competitors: kotlin.String?, model: ModelGetTimeseries?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetTimeseries?, includeProject: kotlin.Boolean?, output: OutputGetTimeseries?) : RequestConfig<Unit> {
+    fun getTimeseriesRequestConfig(projectId: kotlin.Int, metrics: kotlin.String?, granularity: GranularityGetTimeseries?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, competitors: kotlin.String?, model: ModelGetTimeseries?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetTimeseries?, includeProject: kotlin.Boolean?, output: OutputGetTimeseries?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1095,6 +1327,9 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))
@@ -1225,6 +1460,7 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
@@ -1245,8 +1481,8 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getTopSources(projectId: kotlin.Int, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, model: ModelGetTopSources? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, prompt: kotlin.Int? = null, promptType: kotlin.String? = null, brandKind: BrandKindGetTopSources? = null, sort: SortGetTopSources? = SortGetTopSources.total_responses, query: kotlin.String? = null, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, output: OutputGetTopSources? = null, collectionIds: kotlin.collections.List<kotlin.Int>? = null, domains: kotlin.collections.List<kotlin.String>? = null) : TopSourcesResponse {
-        val localVarResponse = getTopSourcesWithHttpInfo(projectId = projectId, range = range, from = from, to = to, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, prompt = prompt, promptType = promptType, brandKind = brandKind, sort = sort, query = query, page = page, perPage = perPage, output = output, collectionIds = collectionIds, domains = domains)
+    fun getTopSources(projectId: kotlin.Int, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, model: ModelGetTopSources? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, prompt: kotlin.Int? = null, promptType: kotlin.String? = null, brandKind: BrandKindGetTopSources? = null, sort: SortGetTopSources? = SortGetTopSources.total_responses, query: kotlin.String? = null, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, output: OutputGetTopSources? = null, collectionIds: kotlin.collections.List<kotlin.Int>? = null, domains: kotlin.collections.List<kotlin.String>? = null) : TopSourcesResponse {
+        val localVarResponse = getTopSourcesWithHttpInfo(projectId = projectId, range = range, from = from, to = to, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, prompt = prompt, promptType = promptType, brandKind = brandKind, sort = sort, query = query, page = page, perPage = perPage, output = output, collectionIds = collectionIds, domains = domains)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as TopSourcesResponse
@@ -1274,6 +1510,7 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
@@ -1291,8 +1528,8 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getTopSourcesWithHttpInfo(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, model: ModelGetTopSources?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetTopSources?, sort: SortGetTopSources?, query: kotlin.String?, page: kotlin.Int?, perPage: kotlin.Int?, output: OutputGetTopSources?, collectionIds: kotlin.collections.List<kotlin.Int>?, domains: kotlin.collections.List<kotlin.String>?) : ApiResponse<TopSourcesResponse?> {
-        val localVariableConfig = getTopSourcesRequestConfig(projectId = projectId, range = range, from = from, to = to, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, prompt = prompt, promptType = promptType, brandKind = brandKind, sort = sort, query = query, page = page, perPage = perPage, output = output, collectionIds = collectionIds, domains = domains)
+    fun getTopSourcesWithHttpInfo(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, model: ModelGetTopSources?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetTopSources?, sort: SortGetTopSources?, query: kotlin.String?, page: kotlin.Int?, perPage: kotlin.Int?, output: OutputGetTopSources?, collectionIds: kotlin.collections.List<kotlin.Int>?, domains: kotlin.collections.List<kotlin.String>?) : ApiResponse<TopSourcesResponse?> {
+        val localVariableConfig = getTopSourcesRequestConfig(projectId = projectId, range = range, from = from, to = to, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, prompt = prompt, promptType = promptType, brandKind = brandKind, sort = sort, query = query, page = page, perPage = perPage, output = output, collectionIds = collectionIds, domains = domains)
 
         return request<Unit, TopSourcesResponse>(
             localVariableConfig
@@ -1309,6 +1546,7 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param prompt Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
      * @param promptType One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
@@ -1322,7 +1560,7 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * @param domains Restrict the result to these exact domains, case-insensitive: one domain or a comma-separated list, e.g. domains&#x3D;wikipedia.org,reddit.com. The bracket form domains[]&#x3D;wikipedia.org&amp;domains[]&#x3D;reddit.com is also accepted. (optional)
      * @return RequestConfig
      */
-    fun getTopSourcesRequestConfig(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, model: ModelGetTopSources?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetTopSources?, sort: SortGetTopSources?, query: kotlin.String?, page: kotlin.Int?, perPage: kotlin.Int?, output: OutputGetTopSources?, collectionIds: kotlin.collections.List<kotlin.Int>?, domains: kotlin.collections.List<kotlin.String>?) : RequestConfig<Unit> {
+    fun getTopSourcesRequestConfig(projectId: kotlin.Int, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, model: ModelGetTopSources?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, prompt: kotlin.Int?, promptType: kotlin.String?, brandKind: BrandKindGetTopSources?, sort: SortGetTopSources?, query: kotlin.String?, page: kotlin.Int?, perPage: kotlin.Int?, output: OutputGetTopSources?, collectionIds: kotlin.collections.List<kotlin.Int>?, domains: kotlin.collections.List<kotlin.String>?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1344,6 +1582,9 @@ open class MetricsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))

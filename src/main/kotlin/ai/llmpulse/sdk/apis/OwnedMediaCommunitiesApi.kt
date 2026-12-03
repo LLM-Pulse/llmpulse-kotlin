@@ -217,6 +217,7 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param range Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -231,8 +232,8 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getOwnedMediaSummary(projectId: kotlin.Int, provider: ProviderGetOwnedMediaSummary, model: ModelGetOwnedMediaSummary? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, brandKind: BrandKindGetOwnedMediaSummary? = null, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null) : OwnedMediaSummaryResponse {
-        val localVarResponse = getOwnedMediaSummaryWithHttpInfo(projectId = projectId, provider = provider, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, brandKind = brandKind, range = range, from = from, to = to)
+    fun getOwnedMediaSummary(projectId: kotlin.Int, provider: ProviderGetOwnedMediaSummary, model: ModelGetOwnedMediaSummary? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, brandKind: BrandKindGetOwnedMediaSummary? = null, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null) : OwnedMediaSummaryResponse {
+        val localVarResponse = getOwnedMediaSummaryWithHttpInfo(projectId = projectId, provider = provider, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, brandKind = brandKind, range = range, from = from, to = to)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as OwnedMediaSummaryResponse
@@ -258,6 +259,7 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param range Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -269,8 +271,8 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getOwnedMediaSummaryWithHttpInfo(projectId: kotlin.Int, provider: ProviderGetOwnedMediaSummary, model: ModelGetOwnedMediaSummary?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindGetOwnedMediaSummary?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?) : ApiResponse<OwnedMediaSummaryResponse?> {
-        val localVariableConfig = getOwnedMediaSummaryRequestConfig(projectId = projectId, provider = provider, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, brandKind = brandKind, range = range, from = from, to = to)
+    fun getOwnedMediaSummaryWithHttpInfo(projectId: kotlin.Int, provider: ProviderGetOwnedMediaSummary, model: ModelGetOwnedMediaSummary?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindGetOwnedMediaSummary?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?) : ApiResponse<OwnedMediaSummaryResponse?> {
+        val localVariableConfig = getOwnedMediaSummaryRequestConfig(projectId = projectId, provider = provider, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, brandKind = brandKind, range = range, from = from, to = to)
 
         return request<Unit, OwnedMediaSummaryResponse>(
             localVariableConfig
@@ -285,6 +287,7 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param range Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -292,7 +295,7 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      * @param to End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. Sent without from, the window covers the 30 days that end on it. (optional)
      * @return RequestConfig
      */
-    fun getOwnedMediaSummaryRequestConfig(projectId: kotlin.Int, provider: ProviderGetOwnedMediaSummary, model: ModelGetOwnedMediaSummary?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindGetOwnedMediaSummary?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?) : RequestConfig<Unit> {
+    fun getOwnedMediaSummaryRequestConfig(projectId: kotlin.Int, provider: ProviderGetOwnedMediaSummary, model: ModelGetOwnedMediaSummary?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindGetOwnedMediaSummary?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -306,6 +309,9 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))
@@ -481,6 +487,7 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param range Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -496,8 +503,8 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listOwnedMedia(projectId: kotlin.Int, provider: ProviderListOwnedMedia, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, view: ViewListOwnedMedia? = null, store: StoreListOwnedMedia? = StoreListOwnedMedia.google_play, owned: kotlin.Boolean? = null, model: ModelListOwnedMedia? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, brandKind: BrandKindListOwnedMedia? = null, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, output: OutputListOwnedMedia? = null) : OwnedMediaListResponse {
-        val localVarResponse = listOwnedMediaWithHttpInfo(projectId = projectId, provider = provider, page = page, perPage = perPage, view = view, store = store, owned = owned, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, brandKind = brandKind, range = range, from = from, to = to, output = output)
+    fun listOwnedMedia(projectId: kotlin.Int, provider: ProviderListOwnedMedia, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, view: ViewListOwnedMedia? = null, store: StoreListOwnedMedia? = StoreListOwnedMedia.google_play, owned: kotlin.Boolean? = null, model: ModelListOwnedMedia? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, brandKind: BrandKindListOwnedMedia? = null, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, output: OutputListOwnedMedia? = null) : OwnedMediaListResponse {
+        val localVarResponse = listOwnedMediaWithHttpInfo(projectId = projectId, provider = provider, page = page, perPage = perPage, view = view, store = store, owned = owned, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, brandKind = brandKind, range = range, from = from, to = to, output = output)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as OwnedMediaListResponse
@@ -528,6 +535,7 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param range Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -540,8 +548,8 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listOwnedMediaWithHttpInfo(projectId: kotlin.Int, provider: ProviderListOwnedMedia, page: kotlin.Int?, perPage: kotlin.Int?, view: ViewListOwnedMedia?, store: StoreListOwnedMedia?, owned: kotlin.Boolean?, model: ModelListOwnedMedia?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindListOwnedMedia?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, output: OutputListOwnedMedia?) : ApiResponse<OwnedMediaListResponse?> {
-        val localVariableConfig = listOwnedMediaRequestConfig(projectId = projectId, provider = provider, page = page, perPage = perPage, view = view, store = store, owned = owned, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, brandKind = brandKind, range = range, from = from, to = to, output = output)
+    fun listOwnedMediaWithHttpInfo(projectId: kotlin.Int, provider: ProviderListOwnedMedia, page: kotlin.Int?, perPage: kotlin.Int?, view: ViewListOwnedMedia?, store: StoreListOwnedMedia?, owned: kotlin.Boolean?, model: ModelListOwnedMedia?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindListOwnedMedia?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, output: OutputListOwnedMedia?) : ApiResponse<OwnedMediaListResponse?> {
+        val localVariableConfig = listOwnedMediaRequestConfig(projectId = projectId, provider = provider, page = page, perPage = perPage, view = view, store = store, owned = owned, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, brandKind = brandKind, range = range, from = from, to = to, output = output)
 
         return request<Unit, OwnedMediaListResponse>(
             localVariableConfig
@@ -561,6 +569,7 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param range Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -569,7 +578,7 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      * @param output Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
      * @return RequestConfig
      */
-    fun listOwnedMediaRequestConfig(projectId: kotlin.Int, provider: ProviderListOwnedMedia, page: kotlin.Int?, perPage: kotlin.Int?, view: ViewListOwnedMedia?, store: StoreListOwnedMedia?, owned: kotlin.Boolean?, model: ModelListOwnedMedia?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindListOwnedMedia?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, output: OutputListOwnedMedia?) : RequestConfig<Unit> {
+    fun listOwnedMediaRequestConfig(projectId: kotlin.Int, provider: ProviderListOwnedMedia, page: kotlin.Int?, perPage: kotlin.Int?, view: ViewListOwnedMedia?, store: StoreListOwnedMedia?, owned: kotlin.Boolean?, model: ModelListOwnedMedia?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindListOwnedMedia?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, output: OutputListOwnedMedia?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -598,6 +607,9 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))
@@ -732,6 +744,7 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param range Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -747,8 +760,8 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listOwnedMediaCitingPrompts(projectId: kotlin.Int, provider: ProviderListOwnedMediaCitingPrompts, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, url: kotlin.String? = null, profile: kotlin.String? = null, model: ModelListOwnedMediaCitingPrompts? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, brandKind: BrandKindListOwnedMediaCitingPrompts? = null, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, output: OutputListOwnedMediaCitingPrompts? = null) : OwnedMediaCitingPromptsResponse {
-        val localVarResponse = listOwnedMediaCitingPromptsWithHttpInfo(projectId = projectId, provider = provider, page = page, perPage = perPage, url = url, profile = profile, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, brandKind = brandKind, range = range, from = from, to = to, output = output)
+    fun listOwnedMediaCitingPrompts(projectId: kotlin.Int, provider: ProviderListOwnedMediaCitingPrompts, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, url: kotlin.String? = null, profile: kotlin.String? = null, model: ModelListOwnedMediaCitingPrompts? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, brandKind: BrandKindListOwnedMediaCitingPrompts? = null, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, output: OutputListOwnedMediaCitingPrompts? = null) : OwnedMediaCitingPromptsResponse {
+        val localVarResponse = listOwnedMediaCitingPromptsWithHttpInfo(projectId = projectId, provider = provider, page = page, perPage = perPage, url = url, profile = profile, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, brandKind = brandKind, range = range, from = from, to = to, output = output)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as OwnedMediaCitingPromptsResponse
@@ -778,6 +791,7 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param range Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -790,8 +804,8 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listOwnedMediaCitingPromptsWithHttpInfo(projectId: kotlin.Int, provider: ProviderListOwnedMediaCitingPrompts, page: kotlin.Int?, perPage: kotlin.Int?, url: kotlin.String?, profile: kotlin.String?, model: ModelListOwnedMediaCitingPrompts?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindListOwnedMediaCitingPrompts?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, output: OutputListOwnedMediaCitingPrompts?) : ApiResponse<OwnedMediaCitingPromptsResponse?> {
-        val localVariableConfig = listOwnedMediaCitingPromptsRequestConfig(projectId = projectId, provider = provider, page = page, perPage = perPage, url = url, profile = profile, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, brandKind = brandKind, range = range, from = from, to = to, output = output)
+    fun listOwnedMediaCitingPromptsWithHttpInfo(projectId: kotlin.Int, provider: ProviderListOwnedMediaCitingPrompts, page: kotlin.Int?, perPage: kotlin.Int?, url: kotlin.String?, profile: kotlin.String?, model: ModelListOwnedMediaCitingPrompts?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindListOwnedMediaCitingPrompts?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, output: OutputListOwnedMediaCitingPrompts?) : ApiResponse<OwnedMediaCitingPromptsResponse?> {
+        val localVariableConfig = listOwnedMediaCitingPromptsRequestConfig(projectId = projectId, provider = provider, page = page, perPage = perPage, url = url, profile = profile, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, brandKind = brandKind, range = range, from = from, to = to, output = output)
 
         return request<Unit, OwnedMediaCitingPromptsResponse>(
             localVariableConfig
@@ -810,6 +824,7 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param range Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -818,7 +833,7 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      * @param output Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
      * @return RequestConfig
      */
-    fun listOwnedMediaCitingPromptsRequestConfig(projectId: kotlin.Int, provider: ProviderListOwnedMediaCitingPrompts, page: kotlin.Int?, perPage: kotlin.Int?, url: kotlin.String?, profile: kotlin.String?, model: ModelListOwnedMediaCitingPrompts?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindListOwnedMediaCitingPrompts?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, output: OutputListOwnedMediaCitingPrompts?) : RequestConfig<Unit> {
+    fun listOwnedMediaCitingPromptsRequestConfig(projectId: kotlin.Int, provider: ProviderListOwnedMediaCitingPrompts, page: kotlin.Int?, perPage: kotlin.Int?, url: kotlin.String?, profile: kotlin.String?, model: ModelListOwnedMediaCitingPrompts?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindListOwnedMediaCitingPrompts?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, output: OutputListOwnedMediaCitingPrompts?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -844,6 +859,9 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))
@@ -1041,6 +1059,7 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param range Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -1056,8 +1075,8 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listRedditCitations(projectId: kotlin.Int, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, view: ViewListRedditCitations? = ViewListRedditCitations.subreddits, subreddit: kotlin.String? = null, author: kotlin.String? = null, status: StatusListRedditCitations? = null, owned: kotlin.Boolean? = null, brand: kotlin.String? = null, order: OrderListRedditCitations? = null, direction: DirectionListRedditCitations? = DirectionListRedditCitations.desc, model: ModelListRedditCitations? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, languageCode: kotlin.String? = null, brandKind: BrandKindListRedditCitations? = null, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, output: OutputListRedditCitations? = null) : RedditResponse {
-        val localVarResponse = listRedditCitationsWithHttpInfo(projectId = projectId, page = page, perPage = perPage, view = view, subreddit = subreddit, author = author, status = status, owned = owned, brand = brand, order = order, direction = direction, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, brandKind = brandKind, range = range, from = from, to = to, output = output)
+    fun listRedditCitations(projectId: kotlin.Int, page: kotlin.Int? = 1, perPage: kotlin.Int? = 20, view: ViewListRedditCitations? = ViewListRedditCitations.subreddits, subreddit: kotlin.String? = null, author: kotlin.String? = null, status: StatusListRedditCitations? = null, owned: kotlin.Boolean? = null, brand: kotlin.String? = null, order: OrderListRedditCitations? = null, direction: DirectionListRedditCitations? = DirectionListRedditCitations.desc, model: ModelListRedditCitations? = null, collectionId: kotlin.String? = null, countryCode: kotlin.String? = null, locationId: kotlin.String? = null, languageCode: kotlin.String? = null, brandKind: BrandKindListRedditCitations? = null, range: kotlin.Int? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, output: OutputListRedditCitations? = null) : RedditResponse {
+        val localVarResponse = listRedditCitationsWithHttpInfo(projectId = projectId, page = page, perPage = perPage, view = view, subreddit = subreddit, author = author, status = status, owned = owned, brand = brand, order = order, direction = direction, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, brandKind = brandKind, range = range, from = from, to = to, output = output)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as RedditResponse
@@ -1092,6 +1111,7 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param range Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -1104,8 +1124,8 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listRedditCitationsWithHttpInfo(projectId: kotlin.Int, page: kotlin.Int?, perPage: kotlin.Int?, view: ViewListRedditCitations?, subreddit: kotlin.String?, author: kotlin.String?, status: StatusListRedditCitations?, owned: kotlin.Boolean?, brand: kotlin.String?, order: OrderListRedditCitations?, direction: DirectionListRedditCitations?, model: ModelListRedditCitations?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindListRedditCitations?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, output: OutputListRedditCitations?) : ApiResponse<RedditResponse?> {
-        val localVariableConfig = listRedditCitationsRequestConfig(projectId = projectId, page = page, perPage = perPage, view = view, subreddit = subreddit, author = author, status = status, owned = owned, brand = brand, order = order, direction = direction, model = model, collectionId = collectionId, countryCode = countryCode, languageCode = languageCode, brandKind = brandKind, range = range, from = from, to = to, output = output)
+    fun listRedditCitationsWithHttpInfo(projectId: kotlin.Int, page: kotlin.Int?, perPage: kotlin.Int?, view: ViewListRedditCitations?, subreddit: kotlin.String?, author: kotlin.String?, status: StatusListRedditCitations?, owned: kotlin.Boolean?, brand: kotlin.String?, order: OrderListRedditCitations?, direction: DirectionListRedditCitations?, model: ModelListRedditCitations?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindListRedditCitations?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, output: OutputListRedditCitations?) : ApiResponse<RedditResponse?> {
+        val localVariableConfig = listRedditCitationsRequestConfig(projectId = projectId, page = page, perPage = perPage, view = view, subreddit = subreddit, author = author, status = status, owned = owned, brand = brand, order = order, direction = direction, model = model, collectionId = collectionId, countryCode = countryCode, locationId = locationId, languageCode = languageCode, brandKind = brandKind, range = range, from = from, to = to, output = output)
 
         return request<Unit, RedditResponse>(
             localVariableConfig
@@ -1129,6 +1149,7 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      * @param model Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
      * @param collectionId One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
      * @param countryCode One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+     * @param locationId Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
      * @param languageCode One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
      * @param brandKind Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
      * @param range Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -1137,7 +1158,7 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
      * @param output Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. (optional)
      * @return RequestConfig
      */
-    fun listRedditCitationsRequestConfig(projectId: kotlin.Int, page: kotlin.Int?, perPage: kotlin.Int?, view: ViewListRedditCitations?, subreddit: kotlin.String?, author: kotlin.String?, status: StatusListRedditCitations?, owned: kotlin.Boolean?, brand: kotlin.String?, order: OrderListRedditCitations?, direction: DirectionListRedditCitations?, model: ModelListRedditCitations?, collectionId: kotlin.String?, countryCode: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindListRedditCitations?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, output: OutputListRedditCitations?) : RequestConfig<Unit> {
+    fun listRedditCitationsRequestConfig(projectId: kotlin.Int, page: kotlin.Int?, perPage: kotlin.Int?, view: ViewListRedditCitations?, subreddit: kotlin.String?, author: kotlin.String?, status: StatusListRedditCitations?, owned: kotlin.Boolean?, brand: kotlin.String?, order: OrderListRedditCitations?, direction: DirectionListRedditCitations?, model: ModelListRedditCitations?, collectionId: kotlin.String?, countryCode: kotlin.String?, locationId: kotlin.String?, languageCode: kotlin.String?, brandKind: BrandKindListRedditCitations?, range: kotlin.Int?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, output: OutputListRedditCitations?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1180,6 +1201,9 @@ open class OwnedMediaCommunitiesApi(basePath: kotlin.String = defaultBasePath, c
                 }
                 if (countryCode != null) {
                     put("country_code", listOf(countryCode.toString()))
+                }
+                if (locationId != null) {
+                    put("location_id", listOf(locationId.toString()))
                 }
                 if (languageCode != null) {
                     put("language_code", listOf(languageCode.toString()))

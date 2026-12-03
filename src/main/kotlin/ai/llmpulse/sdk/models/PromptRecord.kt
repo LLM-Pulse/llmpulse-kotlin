@@ -24,6 +24,7 @@
 package ai.llmpulse.sdk.models
 
 import ai.llmpulse.sdk.models.TagRef
+import ai.llmpulse.sdk.models.TrackingLocation
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -41,9 +42,13 @@ import com.squareup.moshi.JsonClass
  * @param promptType Search intent: informational, navigational, commercial or transactional. Null until the prompt is classified
  * @param brandKind Brand focus: brand, brand_other or non_brand. Null until the prompt is classified
  * @param lastExecutedAt Null until the prompt has run
- * @param tracked Whether scheduled runs include this prompt. False when its project is paused or beyond the plan's project limit, or when the prompt is beyond the plan's prompt limit (the oldest prompts up to the limit run)
- * @param untrackedReason Why tracked is false: pitch_project, paused, project_limit or prompt_limit. Null when tracked
+ * @param tracked Whether scheduled runs include this prompt. False when its project is paused or beyond the plan's project limit, when the prompt is beyond the plan's prompt limit (the oldest prompts up to the limit run), or while a located prompt is waiting for location tracking rollout
+ * @param untrackedReason Why tracked is false: pitch_project, paused, project_limit, prompt_limit or location_pending. Null when tracked
  * @param appUrl Opens this prompt in the app. The link names its project, so it opens there for any user with access to that project
+ * @param location 
+ * @param locationId Saved tracking location ID, or null for country-level prompts
+ * @param locationLabel Saved tracking location label, or null for country-level prompts
+ * @param locationKind Saved tracking location kind (city, neighborhood or point), or null for country-level prompts
  */
 
 
@@ -84,17 +89,32 @@ data class PromptRecord (
     @Json(name = "last_executed_at")
     val lastExecutedAt: java.time.OffsetDateTime?,
 
-    /* Whether scheduled runs include this prompt. False when its project is paused or beyond the plan's project limit, or when the prompt is beyond the plan's prompt limit (the oldest prompts up to the limit run) */
+    /* Whether scheduled runs include this prompt. False when its project is paused or beyond the plan's project limit, when the prompt is beyond the plan's prompt limit (the oldest prompts up to the limit run), or while a located prompt is waiting for location tracking rollout */
     @Json(name = "tracked")
     val tracked: kotlin.Boolean,
 
-    /* Why tracked is false: pitch_project, paused, project_limit or prompt_limit. Null when tracked */
+    /* Why tracked is false: pitch_project, paused, project_limit, prompt_limit or location_pending. Null when tracked */
     @Json(name = "untracked_reason")
     val untrackedReason: kotlin.String?,
 
     /* Opens this prompt in the app. The link names its project, so it opens there for any user with access to that project */
     @Json(name = "app_url")
-    val appUrl: java.net.URI
+    val appUrl: java.net.URI,
+
+    @Json(name = "location")
+    val location: TrackingLocation? = null,
+
+    /* Saved tracking location ID, or null for country-level prompts */
+    @Json(name = "location_id")
+    val locationId: kotlin.Int? = null,
+
+    /* Saved tracking location label, or null for country-level prompts */
+    @Json(name = "location_label")
+    val locationLabel: kotlin.String? = null,
+
+    /* Saved tracking location kind (city, neighborhood or point), or null for country-level prompts */
+    @Json(name = "location_kind")
+    val locationKind: kotlin.String? = null
 
 ) {
 

@@ -37,6 +37,7 @@ import com.squareup.moshi.JsonClass
  * @param prompt The prompt id filter
  * @param brandKind 
  * @param countryCode 
+ * @param locationId 
  * @param languageCode 
  * @param from As given
  * @param to As given
@@ -73,6 +74,9 @@ data class CitationIntelligenceFiltersEcho (
 
     @Json(name = "country_code")
     val countryCode: kotlin.String? = null,
+
+    @Json(name = "location_id")
+    val locationId: kotlin.String? = null,
 
     @Json(name = "language_code")
     val languageCode: kotlin.String? = null,

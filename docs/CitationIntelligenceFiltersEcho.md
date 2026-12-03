@@ -11,6 +11,7 @@
 | **prompt** | **kotlin.Int** | The prompt id filter |  [optional] |
 | **brandKind** | **kotlin.String** |  |  [optional] |
 | **countryCode** | **kotlin.String** |  |  [optional] |
+| **locationId** | **kotlin.String** |  |  [optional] |
 | **languageCode** | **kotlin.String** |  |  [optional] |
 | **from** | **kotlin.String** | As given |  [optional] |
 | **to** | **kotlin.String** | As given |  [optional] |

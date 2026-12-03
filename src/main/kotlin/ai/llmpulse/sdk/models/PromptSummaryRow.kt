@@ -24,6 +24,7 @@
 package ai.llmpulse.sdk.models
 
 import ai.llmpulse.sdk.models.TagRef
+import ai.llmpulse.sdk.models.TrackingLocation
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -45,6 +46,10 @@ import com.squareup.moshi.JsonClass
  * @param appUrl Opens this prompt in the app. The link names its project, so it opens there for any user with access to that project
  * @param countryCode Country of the prompt, as in /dimensions/prompts
  * @param languageCode Language of the prompt, as in /dimensions/prompts
+ * @param location 
+ * @param locationId Saved tracking location ID, or null for country-level prompts
+ * @param locationLabel Saved tracking location label, or null for country-level prompts
+ * @param locationKind Saved tracking location kind (city, neighborhood or point), or null for country-level prompts
  * @param promptType Search intent: informational, navigational, commercial or transactional. Null until the prompt is classified
  * @param brandKind Brand focus: brand, brand_other or non_brand. Null until the prompt is classified
  * @param tags Every tag the prompt belongs to
@@ -105,6 +110,21 @@ data class PromptSummaryRow (
     /* Language of the prompt, as in /dimensions/prompts */
     @Json(name = "language_code")
     val languageCode: kotlin.String? = null,
+
+    @Json(name = "location")
+    val location: TrackingLocation? = null,
+
+    /* Saved tracking location ID, or null for country-level prompts */
+    @Json(name = "location_id")
+    val locationId: kotlin.Int? = null,
+
+    /* Saved tracking location label, or null for country-level prompts */
+    @Json(name = "location_label")
+    val locationLabel: kotlin.String? = null,
+
+    /* Saved tracking location kind (city, neighborhood or point), or null for country-level prompts */
+    @Json(name = "location_kind")
+    val locationKind: kotlin.String? = null,
 
     /* Search intent: informational, navigational, commercial or transactional. Null until the prompt is classified */
     @Json(name = "prompt_type")

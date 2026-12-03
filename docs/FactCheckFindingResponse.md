@@ -18,6 +18,7 @@
 | **series** | [**kotlin.collections.List&lt;FactCheckSeriesPoint&gt;**](FactCheckSeriesPoint.md) | Share of the answers checked that repeat it, per tracking period |  |
 | **truth** | **kotlin.String** | What is true, from the brand&#39;s facts |  [optional] |
 | **fixedAt** | [**java.time.OffsetDateTime**](java.time.OffsetDateTime.md) | When someone marked the source of the error fixed |  [optional] |
+| **factSheet** | [**FactCheckSheetRef**](FactCheckSheetRef.md) |  |  [optional] |
 | **from** | [**java.time.LocalDate**](java.time.LocalDate.md) |  |  [optional] |
 | **to** | [**java.time.LocalDate**](java.time.LocalDate.md) |  |  [optional] |
 | **explanation** | **kotlin.String** | Why the claim is wrong |  [optional] |

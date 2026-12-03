@@ -40,6 +40,9 @@ import com.squareup.moshi.JsonClass
  * @param mentionsCount Mentions of your brand in the answer
  * @param citationsCount Citations of your brand in the answer
  * @param appUrl Opens this answer in the app. The link names its project, so it opens there for any user with access to that project
+ * @param locationId Saved tracking location ID of this answer's prompt, or null for country-level prompts
+ * @param locationLabel Saved tracking location label of this answer's prompt, or null for country-level prompts
+ * @param locationKind Saved tracking location kind (city, neighborhood or point), or null for country-level prompts
  * @param noResultReason Present only when no_result is true. declined = the model declined to answer and response holds its reply; no_answer = no answer could be collected
  * @param response The answer text, cut to 10,000 characters (without query)
  * @param responseTruncated Whether response was cut (without query)
@@ -84,6 +87,18 @@ data class AnswerRecord (
     /* Opens this answer in the app. The link names its project, so it opens there for any user with access to that project */
     @Json(name = "app_url")
     val appUrl: java.net.URI,
+
+    /* Saved tracking location ID of this answer's prompt, or null for country-level prompts */
+    @Json(name = "location_id")
+    val locationId: kotlin.Int? = null,
+
+    /* Saved tracking location label of this answer's prompt, or null for country-level prompts */
+    @Json(name = "location_label")
+    val locationLabel: kotlin.String? = null,
+
+    /* Saved tracking location kind (city, neighborhood or point), or null for country-level prompts */
+    @Json(name = "location_kind")
+    val locationKind: kotlin.String? = null,
 
     /* Present only when no_result is true. declined = the model declined to answer and response holds its reply; no_answer = no answer could be collected */
     @Json(name = "no_result_reason")

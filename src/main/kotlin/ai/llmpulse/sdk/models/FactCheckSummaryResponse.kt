@@ -24,6 +24,7 @@
 package ai.llmpulse.sdk.models
 
 import ai.llmpulse.sdk.models.FactCheckSeriesPoint
+import ai.llmpulse.sdk.models.FactCheckSheetRef
 import ai.llmpulse.sdk.models.FactCheckSummaryResponseFindings
 import ai.llmpulse.sdk.models.FactCheckSummaryResponseFirstCheck
 
@@ -41,10 +42,11 @@ import com.squareup.moshi.JsonClass
  * @param accuracy Percentage of checked answers with no confirmed error, 0 to 100. Null until an answer was checked.
  * @param findings 
  * @param accuracySeries Accuracy per tracking period, only for periods with checked answers
+ * @param factSheet 
  * @param model The AI model the counts are narrowed to, or null for all
- * @param factsStatus The read of the brand's site: idle before the first read, building while it runs, ready once read, failed when the last read failed; null while Fact Check is off
+ * @param factsStatus The read of the brand's site: idle before the first read, building while it runs, ready once read, failed when the last read failed; null while Fact Check is off and for a fact sheet
  * @param factsRefreshedAt 
- * @param firstResultsAt When the first check finished. Null until then.
+ * @param firstResultsAt When the first check against the website finished. Null until then, and for a fact sheet.
  * @param firstCheck 
  * @param answersWithError Checked answers holding at least one confirmed error
  * @param answersWaiting Answers queued for a check, project-wide
@@ -86,18 +88,21 @@ data class FactCheckSummaryResponse (
     @Json(name = "accuracy_series")
     val accuracySeries: kotlin.collections.List<FactCheckSeriesPoint>,
 
+    @Json(name = "fact_sheet")
+    val factSheet: FactCheckSheetRef? = null,
+
     /* The AI model the counts are narrowed to, or null for all */
     @Json(name = "model")
     val model: kotlin.String? = null,
 
-    /* The read of the brand's site: idle before the first read, building while it runs, ready once read, failed when the last read failed; null while Fact Check is off */
+    /* The read of the brand's site: idle before the first read, building while it runs, ready once read, failed when the last read failed; null while Fact Check is off and for a fact sheet */
     @Json(name = "facts_status")
     val factsStatus: kotlin.String? = null,
 
     @Json(name = "facts_refreshed_at")
     val factsRefreshedAt: java.time.OffsetDateTime? = null,
 
-    /* When the first check finished. Null until then. */
+    /* When the first check against the website finished. Null until then, and for a fact sheet. */
     @Json(name = "first_results_at")
     val firstResultsAt: java.time.OffsetDateTime? = null,
 

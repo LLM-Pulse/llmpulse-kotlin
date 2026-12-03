@@ -11,6 +11,7 @@
 | **collectionIds** | **kotlin.collections.List&lt;kotlin.Int&gt;** |  |  [optional] |
 | **domains** | **kotlin.collections.List&lt;kotlin.String&gt;** |  |  [optional] |
 | **countryCode** | **kotlin.String** | Comma-separated country codes |  [optional] |
+| **locationId** | **kotlin.String** | The location_id parameter as sent (one id, none, or a comma-separated list) |  [optional] |
 | **languageCode** | **kotlin.String** | Comma-separated language codes |  [optional] |
 | **prompt** | **kotlin.Int** | The prompt id filter |  [optional] |
 | **promptType** | **kotlin.String** | Comma-separated prompt types |  [optional] |

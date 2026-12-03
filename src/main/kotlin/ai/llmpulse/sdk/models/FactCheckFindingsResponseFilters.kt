@@ -30,6 +30,7 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
+ * @param factSheetId 
  * @param status 
  * @param model 
  * @param fixed 
@@ -37,6 +38,9 @@ import com.squareup.moshi.JsonClass
 
 
 data class FactCheckFindingsResponseFilters (
+
+    @Json(name = "fact_sheet_id")
+    val factSheetId: kotlin.Int? = null,
 
     @Json(name = "status")
     val status: kotlin.String? = null,

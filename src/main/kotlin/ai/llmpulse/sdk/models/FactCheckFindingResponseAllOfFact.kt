@@ -36,6 +36,7 @@ import com.squareup.moshi.JsonClass
  * @param status active (in use), conflict (waiting for the team to pick a side), off (turned off by the team); a finding's fact may also be superseded or rejected
  * @param origin site or verification: read from the brand's website; customer_choice, customer_edit, manual: set by the brand's team
  * @param team Set by the brand's team rather than read from the site
+ * @param period The period a fact sheet's figure covers; null for a fact that is simply true now and for every fact read from the website
  * @param sourceUrl 
  * @param observedOn When the site was read for it
  * @param originalStatement The site's wording, when the team reworded the fact
@@ -65,6 +66,10 @@ data class FactCheckFindingResponseAllOfFact (
     /* Set by the brand's team rather than read from the site */
     @Json(name = "team")
     val team: kotlin.Boolean,
+
+    /* The period a fact sheet's figure covers; null for a fact that is simply true now and for every fact read from the website */
+    @Json(name = "period")
+    val period: kotlin.String? = null,
 
     @Json(name = "source_url")
     val sourceUrl: kotlin.String? = null,

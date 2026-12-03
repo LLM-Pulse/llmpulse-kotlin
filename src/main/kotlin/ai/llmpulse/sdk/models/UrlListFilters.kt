@@ -33,6 +33,7 @@ import com.squareup.moshi.JsonClass
  * @param model 
  * @param collectionId 
  * @param countryCode 
+ * @param locationId 
  * @param languageCode 
  * @param prompt 
  * @param brandKind 
@@ -51,6 +52,9 @@ data class UrlListFilters (
 
     @Json(name = "country_code")
     val countryCode: kotlin.String? = null,
+
+    @Json(name = "location_id")
+    val locationId: kotlin.String? = null,
 
     @Json(name = "language_code")
     val languageCode: kotlin.String? = null,

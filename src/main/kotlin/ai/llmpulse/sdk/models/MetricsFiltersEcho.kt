@@ -37,6 +37,7 @@ import com.squareup.moshi.JsonClass
  * @param collectionIds 
  * @param domains 
  * @param countryCode Comma-separated country codes
+ * @param locationId The location_id parameter as sent (one id, none, or a comma-separated list)
  * @param languageCode Comma-separated language codes
  * @param prompt The prompt id filter
  * @param promptType Comma-separated prompt types
@@ -74,6 +75,10 @@ data class MetricsFiltersEcho (
     /* Comma-separated country codes */
     @Json(name = "country_code")
     val countryCode: kotlin.String? = null,
+
+    /* The location_id parameter as sent (one id, none, or a comma-separated list) */
+    @Json(name = "location_id")
+    val locationId: kotlin.String? = null,
 
     /* Comma-separated language codes */
     @Json(name = "language_code")

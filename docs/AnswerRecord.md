@@ -14,6 +14,9 @@
 | **mentionsCount** | **kotlin.Int** | Mentions of your brand in the answer |  |
 | **citationsCount** | **kotlin.Int** | Citations of your brand in the answer |  |
 | **appUrl** | [**java.net.URI**](java.net.URI.md) | Opens this answer in the app. The link names its project, so it opens there for any user with access to that project |  |
+| **locationId** | **kotlin.Int** | Saved tracking location ID of this answer&#39;s prompt, or null for country-level prompts |  [optional] |
+| **locationLabel** | **kotlin.String** | Saved tracking location label of this answer&#39;s prompt, or null for country-level prompts |  [optional] |
+| **locationKind** | **kotlin.String** | Saved tracking location kind (city, neighborhood or point), or null for country-level prompts |  [optional] |
 | **noResultReason** | [**inline**](#NoResultReason) | Present only when no_result is true. declined &#x3D; the model declined to answer and response holds its reply; no_answer &#x3D; no answer could be collected |  [optional] |
 | **response** | **kotlin.String** | The answer text, cut to 10,000 characters (without query) |  [optional] |
 | **responseTruncated** | **kotlin.Boolean** | Whether response was cut (without query) |  [optional] |
